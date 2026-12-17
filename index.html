@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 7 Polynomials: narrated notes</title>
+<meta name="claude:search" content="Narrated, interactive algebra notes on polynomials for students who missed class. Each page reads the lesson aloud and reveals worked examples step by step, then students type answers and check them instantly. Covers polynomial vocabulary and classifying, adding, subtracting and multiplying polynomials, special products, GCF, the zero product property, factoring by grouping and factoring trinomials.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f8,#0d141d);--card:light-dark(#fff,#152131);--ink:light-dark(#1d1d1f,#e8eef6);--soft:light-dark(#555,#a9b6c6);
+--navy:light-dark(#1f3a5f,#8fb4e3);--band:#1f3a5f;--tint:light-dark(#eef3f9,#1b2b40);--gray:light-dark(#f4f4f4,#1a2637);--line:light-dark(#d9dee5,#2a3a50);
+--ok:light-dark(#1e7d32,#6fd08a);--okbg:light-dark(#e7f5ea,#13301c);--bad:light-dark(#c62828,#ff8a80);--badbg:light-dark(#fdecec,#3a1717);
+--warn:light-dark(#fff7e0,#30280f);--hlbg:light-dark(#fff4c7,#3a3110);--blue:light-dark(#1a73e8,#7fb2ff);--green:light-dark(#2e7d32,#7ccf82);--red:light-dark(#c62828,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Lexend',system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+button,input,select{font:inherit;color:inherit}
+sup{font-size:.68em;line-height:0}
+header{background:var(--band);color:#fff;padding:14px 16px 0}
+.hin{max-width:900px;margin:0 auto}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.course{font-size:13px;opacity:.85}
+h1{margin:2px 0 0;font-size:30px;line-height:1.1}
+.score{background:rgba(255,255,255,.14);border-radius:30px;padding:6px 14px;font-size:14px;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+nav button{flex:none;border:0;border-radius:20px;padding:8px 12px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;cursor:pointer;min-height:40px}
+nav button[aria-current=true]{background:#fff;color:#1f3a5f;font-weight:600}
+nav button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7ccf82;margin-left:6px;vertical-align:middle}
+main{max-width:900px;margin:18px auto;padding:0 12px}
+.slide{background:var(--card);border-radius:14px;padding:22px 22px 18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sh{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--navy);padding-bottom:8px;margin-bottom:14px}
+.sh .code{background:var(--band);color:#fff;font-weight:700;padding:3px 10px;border-radius:6px}
+.sh h2{margin:0;font-size:24px;line-height:1.15;color:var(--navy)}
+.b{transition:opacity .45s, transform .45s}
+.b.pend{opacity:.07;transform:translateY(4px)}
+.hl{outline:3px solid #f2a900;outline-offset:4px;border-radius:8px;background-color:var(--hlbg);box-shadow:0 0 0 8px var(--hlbg);transition:outline-color .3s,background-color .3s,box-shadow .3s}
+tr.hl>td{background:var(--hlbg)}
+.cap .w{border-radius:4px;padding:0 1px;transition:background-color .12s}
+.cap .w.said{color:var(--soft)}
+.cap .w.now{background:#ffd54f;color:#1d1d1f}
+.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.moreB{font-size:15px}
+.mex{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.mex .pt{font-size:19px}
+.mex .ctl{margin-top:8px}
+.mstep[hidden],.moreL[hidden],.mex .ctl[hidden]{display:none}
+.ppause{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;background:var(--warn);border:2px solid #f2a900;border-radius:10px;padding:10px 14px;margin:4px 0 14px;font-size:15px}
+.ppause .pi{font-size:26px;line-height:1;flex:none}
+.ppause ol{margin:4px 0 0;padding-left:20px}
+.ppause>div{flex:1 1 260px}
+.ppause .btn{flex:none;align-self:center}
+.packet{display:flex;gap:12px;align-items:center;background:var(--warn);border:2px solid #f2a900;border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:17px}
+.packet .pi{font-size:30px;line-height:1;flex:none}
+.packet a{color:var(--navy);font-weight:600}
+.pkr{display:flex;align-items:center;gap:8px;font-size:13px;background:rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;margin-top:10px}
+.pkr a{color:#fff;font-weight:600}
+.rule{border:2.5px solid var(--navy);background:var(--tint);border-radius:12px;padding:12px 16px;margin:12px 0;text-align:center}
+.rbig{font-size:19px;font-weight:600}.rf{font-size:23px;margin-top:4px}.why{font-size:14px;color:var(--soft);margin-top:6px}
+.box{position:relative;border-radius:12px;padding:22px 16px 14px;margin:22px 0 12px}
+.watch{background:var(--gray);border:1.5px solid var(--line)}
+.turn{border:2px dashed var(--navy);scroll-margin-top:28px}
+.tag{position:absolute;top:-12px;left:14px;background:var(--band);color:#fff;font-size:12px;font-weight:600;padding:3px 12px;border-radius:20px}
+.watch>.tag{background:#555}
+.pt{font-size:22px;font-weight:600;margin-bottom:6px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px dotted var(--line)}
+.sn{width:24px;height:24px;border-radius:50%;background:var(--band);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sl{font-size:14px;color:var(--soft)}.sm{font-size:18px}
+.res{text-align:right;margin-top:8px}
+.boxed{display:inline-block;border:2.5px solid var(--navy);border-radius:7px;padding:2px 12px;font-size:20px;font-weight:600;background:var(--card)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .step{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}
+.note{font-size:14px;background:var(--gray);border-radius:8px;padding:8px 12px;margin:10px 0}
+.warn{background:var(--warn);border-left:5px solid #f2a900;padding:10px 14px;border-radius:8px;font-size:15px}
+.vs{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:18px;margin-top:6px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px 2px}.fr>span:last-child{padding-top:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.prob{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.prob.ok{border-color:var(--ok);background:var(--okbg)}
+.q{font-size:18px}.q .n{font-weight:700;margin-right:4px}
+.a{font-size:20px;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.in{width:3.2em;font-size:18px;padding:3px 4px;border:2px solid var(--line);border-radius:6px;background:var(--card);text-align:center;vertical-align:middle}
+sup .in{font-size:16px;width:2.6em;padding:1px 2px;vertical-align:.6em}
+.in:focus{outline:3px solid var(--blue);outline-offset:1px}
+.in.good{border-color:var(--ok);background:var(--okbg)}.in.wrong{border-color:var(--bad);background:var(--badbg)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn,.chk,.show{border:0;border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.chk{background:var(--band);color:#fff}
+.show{background:transparent;border:1.5px solid var(--line)}
+.fb{font-size:14px}.fb.good{color:var(--ok);font-weight:600}.fb.bad{color:var(--bad)}
+.chs{display:inline-flex;gap:6px;flex-wrap:wrap}
+.ch{border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:6px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.ch.sel{border-color:var(--navy);font-weight:600}
+.ch.sel.good{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.ch.sel.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+table.xy{border-collapse:collapse;font-size:16px}
+table.xy th,table.xy td{border:1.5px solid var(--soft);padding:3px 10px;text-align:center;min-width:44px;height:34px}
+table.xy th{background:var(--gray)}
+table.xy td.nt{border:0;text-align:left;font-size:14px;color:var(--navy)}
+table.xy .in{width:3.4em}
+svg.graph{max-width:100%;height:auto}
+svg .gl{stroke:var(--line);stroke-width:1}svg .ax{stroke:var(--ink);stroke-width:1.5}svg .tk{font-size:10px;fill:var(--soft)}
+.keyonly{display:none}.keyonly.on{display:inline}
+.cmp{border-radius:12px;padding:12px;text-align:center;border:2px solid}
+.cmp.lin{border-color:var(--green)}.cmp.exp{border-color:var(--blue)}.cmp.dec{border-color:var(--red)}
+.ch1{font-weight:700;font-size:16px}.cbig{font-size:18px;margin:4px 0 8px}
+.cmrow{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.order{display:flex;gap:10px;flex-wrap:wrap;background:var(--tint);border:2px solid var(--navy);border-radius:12px;padding:12px}
+.order>div{flex:1 1 180px;text-align:center;font-size:15px}
+.on{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--band);color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:12px;margin-right:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.card{border:2px solid var(--navy);border-radius:12px;padding:10px;text-align:center}
+.cn{font-weight:700;color:#fff;background:var(--band);border-radius:6px;padding:2px 0;font-size:14px}
+.cw{font-size:14px;margin:8px 0}.cm{font-size:19px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
+.how div{background:var(--tint);border-radius:10px;padding:12px;font-size:15px}
+.how>div>b:first-child{display:block;color:var(--navy);margin-bottom:2px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{background:var(--gray);border:1.5px solid var(--line)}
+.btn.pri{background:var(--band);color:#fff;border-color:var(--band)}
+.ln{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;font-size:17px}
+.ci .a{font-size:17px}
+.sum td,.sum th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.sum{border-collapse:collapse;width:100%;margin:10px 0}
+.name{font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);width:min(100%,320px)}
+textarea.copy{width:100%;min-height:150px;font:14px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--gray)}
+.player{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.08);padding:10px 12px;z-index:5}
+.pin{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{flex:1 1 300px;font-size:15px;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.pbtn{border:0;background:var(--gray);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.pbtn.big{background:var(--band);color:#fff;width:52px;height:52px;font-size:20px}
+.pbtn:focus-visible,.btn:focus-visible,.ch:focus-visible,.chk:focus-visible,nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.spd{border:1.5px solid var(--line);border-radius:8px;padding:6px;background:var(--card);min-height:44px}
+.lnk{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font-size:14px;min-height:44px}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;flex-basis:100%}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+
+.tools{display:flex;gap:6px}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;min-height:44px;cursor:pointer;font-size:14px;font-weight:600}
+.tbtn svg{width:18px;height:18px}
+.tbtn[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.dock{position:fixed;top:0;right:0;bottom:var(--pbh,84px);width:430px;max-width:100%;background:var(--card);border-left:1px solid var(--line);box-shadow:-4px 0 14px rgba(0,0,0,.1);z-index:6;display:none;flex-direction:column}
+body.docked .dock{display:flex}
+@media(min-width:1000px){body.docked{padding-right:430px}}
+.phd.wt{padding-top:0}
+@media(max-width:999px){.dock{top:auto;max-height:72vh;width:100%;border-left:0;border-top:1px solid var(--line)}#wbP.open .wbwrap{min-height:42vh}.ckeys button{min-height:36px}.cres{font-size:22px}.calc{padding:8px}}
+.panel{display:none;flex-direction:column;border-bottom:1px solid var(--line);min-height:0}
+.panel.open{display:flex}
+#wbP.open{flex:1}
+.phd{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--gray);flex-wrap:wrap}
+.phd b{flex:1;font-size:15px;color:var(--navy)}
+.ib{border:1.5px solid var(--line);background:var(--card);border-radius:8px;min-width:40px;min-height:40px;cursor:pointer;font-size:14px;padding:0 8px}
+.ib.on{border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.sw{width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.sw i{width:18px;height:18px;border-radius:50%;display:block}
+.wbwrap{flex:1;position:relative;min-height:160px;background:#fff}
+.wbwrap.grid{background-color:#fff;background-image:linear-gradient(#e3e7ec 1px,transparent 1px),linear-gradient(90deg,#e3e7ec 1px,transparent 1px);background-size:24px 24px}
+#wb{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.calc{padding:10px}
+.cdisp{background:var(--gray);border-radius:8px;padding:8px 10px;text-align:right;margin-bottom:8px;outline:none}
+.cdisp:focus-visible{outline:3px solid var(--blue)}
+.cexp{font-size:15px;color:var(--soft);min-height:22px;overflow-wrap:anywhere}
+.cres{font-size:26px;font-weight:600;min-height:34px;overflow-wrap:anywhere}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ckeys button{min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:17px;cursor:pointer}
+.ckeys .op{background:var(--tint);font-weight:600}
+.ckeys .eq{background:var(--band);color:#fff;border-color:var(--band)}
+.ckeys .fn{font-size:14px}
+@media (max-width:600px){h1{font-size:24px}.slide{padding:16px 12px}.step{grid-template-columns:28px 1fr}.step .sm{grid-column:2}.sh h2{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.b,.bar i,.hl,.cap .w{transition:none}.shake{animation:none}}
+.in.wide{text-align:left;max-width:100%;font-size:18px;padding:4px 8px}
+.pw{display:inline-flex;flex-direction:column;gap:2px;max-width:100%}
+.pv{font-size:16px;color:var(--soft);min-height:1.4em;padding-left:6px}
+.prob .ln{grid-template-columns:auto 1fr;font-size:16px}
+.red{color:var(--red)}.hlb{color:var(--blue)}
+table.mbox{border-collapse:collapse;font-size:18px}
+table.mbox th{font-weight:600;color:var(--navy);padding:4px 10px;text-align:center}
+table.mbox td{border:2px solid var(--ink);min-width:70px;height:44px;text-align:center;padding:2px 8px;background:var(--card)}
+table.mbox td.k1,span.k1{background:light-dark(#fff1c4,#4a3d10)}
+table.mbox td.k2{background:light-dark(#d9ecff,#173450)}
+span.k1{border-radius:4px;padding:0 2px}
+.polyex{text-align:center;margin:4px 0 8px}
+.pbig{font-size:34px;font-weight:600;display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pbig .t{border-bottom:3px solid #9bb3cf;padding:0 4px}.pbig .lc,.pbig .dg{color:var(--blue)}.pbig .cst{color:var(--green)}
+table.vocab{width:100%;border-collapse:collapse;font-size:15px}
+table.vocab td{padding:6px 8px;border-bottom:1px solid var(--line)}
+table.vocab td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+table.vocab td:last-child{font-size:17px}
+table.ntab{border-collapse:collapse;width:100%;font-size:15px}
+table.ntab th{background:var(--band);color:#fff;padding:5px;font-size:14px}
+table.ntab td{border:1px solid var(--line);padding:4px 8px}
+table.ntab td:first-child{text-align:center;font-weight:700;width:38px;color:var(--navy)}
+table.ftab{border-collapse:collapse;font-size:15px;justify-self:center}
+table.ftab th,table.ftab td{border:1px solid var(--line);padding:3px 12px;text-align:center}
+table.ftab th{background:var(--gray)}
+table.ftab tr.win td{background:light-dark(#fff1c4,#4a3d10);font-weight:700}
+.graphnote{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:15px;background:var(--gray);border-radius:10px;padding:10px 14px;margin:14px 0}
+.graphnote>div{flex:1 1 220px}
+h3.sub{color:var(--navy);margin:18px 0 0;font-size:18px}
+.rectrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.rect{position:relative;width:150px;height:84px;background:var(--tint);border:2px solid var(--navy);margin:0 90px 28px 0;flex:none}
+.rect .rw{position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-size:15px}
+.rect .rh{position:absolute;left:158px;top:30px;font-size:15px;white-space:nowrap}
+.order>div{flex:1 1 140px}
+@media(max-width:600px){.prob .ln{grid-template-columns:1fr;gap:4px}.prob .ln>span:nth-child(odd){font-weight:600;margin-top:6px}}
+.meth{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+.mh{font-weight:700;color:var(--navy);margin-bottom:4px}
+.mrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mlist{font-size:16px;line-height:1.9}.mlist .sn{display:inline-flex;width:20px;height:20px;font-size:11px;vertical-align:middle;margin-right:4px}
+.mres{text-align:center;font-size:18px;margin-top:4px}
+.diff{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--warn);border-left:5px solid #f2a900;border-radius:8px;padding:10px 14px;margin:10px 0;text-align:center;font-size:16px;line-height:1.6}
+.diff .ne{font-size:36px;font-weight:700;color:var(--red)}
+@media(max-width:600px){.diff{grid-template-columns:1fr}.diff .ne{font-size:28px;line-height:1}}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.exbox{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.exbox .step{grid-template-columns:28px minmax(0,1fr) minmax(0,1.2fr)}
+.exl{display:inline-block;background:#555;color:#fff;font-size:12px;font-weight:600;border-radius:12px;padding:2px 10px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.exrow{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <div class="htop">
+    <div><div class="course">Foundations Alg 1 Sem 2</div><h1>Unit 7: Polynomials</h1></div>
+    <div class="score" id="score">Solved 0 / 0</div>
+  </div>
+  <div class="pkr"><span aria-hidden="true">📝</span><span><b>Fill in your notes packet as you watch.</b> No packet? <a href="packet/Unit7_Notes_Student.pdf" target="_blank" rel="noopener">Open the printable packet</a></span></div>
+  <nav id="nav" aria-label="Lessons"></nav>
+</div></header>
+<main id="main"><div class="slide">Loading the lesson…</div></main>
+
+<aside class="dock" id="dock" aria-label="Tools">
+  <section class="panel" id="calcP" aria-label="Calculator">
+    <div class="phd"><b>Calculator</b><button type="button" class="ib" data-close="calc" aria-label="Close calculator">✕</button></div>
+    <div class="calc">
+      <div class="cdisp" id="cdisp" tabindex="0" aria-label="Calculator display. You can type here."><div class="cexp" id="cexp"></div><div class="cres" id="cres" aria-live="polite">0</div></div>
+      <div class="ckeys" id="ckeys"></div>
+    </div>
+  </section>
+  <section class="panel" id="wbP" aria-label="Whiteboard">
+    <div class="phd"><b>Whiteboard</b><button type="button" class="ib" data-close="wb" aria-label="Close whiteboard">✕</button></div>
+    <div class="phd wt">
+      <button type="button" class="ib sw on" data-col="#1d1d1f" aria-label="Black pen"><i style="background:#1d1d1f"></i></button>
+      <button type="button" class="ib sw" data-col="#1565c0" aria-label="Blue pen"><i style="background:#1565c0"></i></button>
+      <button type="button" class="ib sw" data-col="#c62828" aria-label="Red pen"><i style="background:#c62828"></i></button>
+      <button type="button" class="ib" data-tool="erase">Eraser</button>
+      <button type="button" class="ib" id="wbGrid" aria-pressed="false">Grid</button>
+      <button type="button" class="ib" id="wbUndo">Undo</button>
+      <button type="button" class="ib" id="wbClear">Clear</button></div>
+    <div class="wbwrap" id="wbWrap"><canvas id="wb" aria-label="Whiteboard drawing area"></canvas></div>
+  </section>
+</aside>
+<div class="player" role="region" aria-label="Narration">
+  <div class="pin">
+    <button class="pbtn" id="prevB" aria-label="Previous sentence" title="Previous sentence">⏮</button>
+    <button class="pbtn big" id="playB" aria-label="Play narration" title="Play">▶</button>
+    <button class="pbtn" id="nextB" aria-label="Next sentence" title="Next sentence">⏭</button>
+    <div class="cap" id="cap" aria-live="polite">Press ▶ to hear this page read to you.</div>
+    <select class="spd" id="spd" aria-label="Speed"><option value=".85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select>
+    <button class="lnk" id="allB">Show all steps</button>
+    <div class="tools"><button type="button" class="tbtn" id="wbB" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg>Whiteboard</button><button type="button" class="tbtn" id="calcB" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Calculator</button></div>
+    <div class="bar"><i id="barI"></i></div>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inp=a=>{const w=Math.max(2.2,a.split('|')[0].length*.7+1.6);return `<input class="in" data-a="${esc(a)}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer">`};
+// template: ^{ans} -> superscript blank, {ans} -> blank, ^(...) or ^n -> superscript
+const T=s=>s.replace(/\^\{([^}]*)\}/g,(m,a)=>`<sup>${inp(a)}</sup>`).replace(/\{([^}]*)\}/g,(m,a)=>inp(a)).replace(/\^\(([^)]*)\)|\^([−-]?\d+)/g,(m,a,b)=>`<sup>${a??b}</sup>`);
+const step=(n,l,m,b)=>`<div class="step b" data-b="${b}"><span class="sn">${n}</span><span class="sl">${l}</span><span class="sm">${T(m)}</span></div>`;
+const res=(h,b)=>`<div class="res b" data-b="${b}">Answer: <span class="boxed">${T(h)}</span></div>`;
+const rule=(big,f,extra,b)=>`<div class="rule b" data-b="${b}"><div class="rbig">${T(big)}</div>${f?`<div class="rf">${T(f)}</div>`:''}${extra?`<div class="why">${T(extra)}</div>`:''}</div>`;
+const chs=(opts,ok)=>`<span class="chs" data-ok="${ok}">${opts.map(o=>`<button type="button" class="ch" data-v="${o}">${o}</button>`).join('')}</span>`;
+let SID='';
+const prob=({n,q,a='',hint='',wide=false})=>`<div class="prob" data-id="${SID}-${n}" data-hint="${esc(hint)}"${wide?' style="grid-column:1/-1"':''}>
+  <div class="q"><span class="n">${n}.</span>${T(q)}</div>${a?`<div class="a">${a}</div>`:''}
+  <div class="ctl">${a.includes('<input')?'<button type="button" class="chk">Check</button>':''}<button type="button" class="show" hidden>Show answer</button><span class="fb" role="status"></span></div></div>`;
+const turn=(ps,label='Your Turn')=>`<div class="box turn"><div class="tag">${label}</div><div class="grid">${ps.map(prob).join('')}</div></div>`;
+/* extra worked examples, one list per Watch Me box, in page order */
+const MORE=[
+ // 7.1 vocab
+ [{q:'4x − 9 + x^2',s:[['Biggest exponent first?','No. x^2 has the biggest exponent'],['Re-order (signs stay with their terms)','x^2 + 4x − 9'],['Leading coef. &amp; degree','x^2 is 1x^2, so leading coef. = 1, degree = 2']],a:'x^2 + 4x − 9'},
+  {q:'6 − 2y^3 + y^5',s:[['Biggest exponent first?','No. y^5 is the biggest'],['Re-order','y^5 − 2y^3 + 6'],['Leading coef. &amp; degree','leading coef. = 1, degree = 5']],a:'y^5 − 2y^3 + 6'}],
+ // 7.1 classify
+ [{q:'4x^3 − 1 + 2x^3',s:[['Combine like terms','4x^3 + 2x^3 = 6x^3'],['Standard form','6x^3 − 1'],['Degree 3? 2 terms?','cubic · binomial']],a:'cubic binomial'},
+  {q:'7 − x^2 + 3x',s:[['Standard form','−x^2 + 3x + 7'],['Degree 2? 3 terms?','quadratic · trinomial']],a:'quadratic trinomial'}],
+ // 7.1 add & subtract
+ [{q:'(3x^2 − 4x + 1) + (2x^2 + x − 6)',s:[['Drop the ( )','3x^2 − 4x + 1 + 2x^2 + x − 6'],['Combine like terms','5x^2, −3x, and −5']],a:'5x^2 − 3x − 5'},
+  {q:'(6m^2 + 2m) − (4m^2 − 5m + 3)',s:[['Change every sign in the 2nd ( )','6m^2 + 2m − 4m^2 + 5m − 3'],['Combine like terms','2m^2, 7m, and −3']],a:'2m^2 + 7m − 3'}],
+ // 7.2 distribute
+ [{q:'−2(4x − 7)',s:[['−2 · 4x','−8x'],['−2 · (−7)','+14 (negative times negative)']],a:'−8x + 14'},
+  {q:'4x(x^2 + 3)',s:[['4x · x^2','4x^3'],['4x · 3','12x']],a:'4x^3 + 12x'}],
+ // 7.2 box
+ [{q:'(x + 5)(x − 2)',s:[['Box it','x^2 − 2x + 5x − 10'],['Combine like terms','−2x + 5x = 3x']],a:'x^2 + 3x − 10'},
+  {q:'(2y − 1)(y − 4)',s:[['Box it','2y^2 − 8y − y + 4'],['Combine like terms','−8y − y = −9y']],a:'2y^2 − 9y + 4'}],
+ // 7.2 squaring
+ [{q:'(x − 4)^2',s:[['Write it out twice','(x − 4)(x − 4)'],['Box it','x^2 − 4x − 4x + 16'],['Combine like terms','−4x − 4x = −8x']],a:'x^2 − 8x + 16'},
+  {q:'(2a + 1)^2',s:[['Write it out twice','(2a + 1)(2a + 1)'],['Box it','4a^2 + 2a + 2a + 1'],['Combine like terms','2a + 2a = 4a']],a:'4a^2 + 4a + 1'}],
+ // 7.2 conjugates
+ [{q:'(y + 10)(y − 10)',s:[['Box it','y^2 − 10y + 10y − 100'],['Middle terms cancel','−10y + 10y = 0']],a:'y^2 − 100'},
+  {q:'(3x + 2)(3x − 2)',s:[['Box it','9x^2 − 6x + 6x − 4'],['Middle terms cancel','−6x + 6x = 0']],a:'9x^2 − 4'}],
+ // 7.2 bigger box
+ [{q:'(x − 1)(x^2 + 2x + 5)',s:[['Top row (x)','x^3 + 2x^2 + 5x'],['Bottom row (−1)','−x^2 − 2x − 5'],['Combine like terms','2x^2 − x^2 = x^2 and 5x − 2x = 3x']],a:'x^3 + x^2 + 3x − 5'}],
+ // 7.2 perimeter
+ [{q:'A rectangle is 3x + 1 ft long and x + 4 ft wide. Find the perimeter.',s:[['P = 2L + 2W','2(3x + 1) + 2(x + 4)'],['Distribute','6x + 2 + 2x + 8'],['Combine, add units','8x + 10 ft']],a:'8x + 10 ft'},
+  {q:'Same rectangle. Find the area.',s:[['A = L · W','(3x + 1)(x + 4)'],['Box it','3x^2 + 12x + x + 4'],['Combine, add squared units','3x^2 + 13x + 4 ft^2']],a:'3x^2 + 13x + 4 ft^2'}],
+ // 7.5 GCF
+ [{q:'8x^3 − 12x^2',s:[['Biggest number into 8 and 12','4'],['Smallest exponent of x','x^2'],['Divide each term by 4x^2','2x and −3']],a:'4x^2(2x − 3)'},
+  {q:'9y^4 + 3y^2 + 6y',s:[['Biggest number into 9, 3, 6','3'],['Smallest exponent of y','y'],['Divide each term by 3y','3y^3, y, and 2']],a:'3y(3y^3 + y + 2)'}],
+ // 7.5 ZPP
+ [{q:'(x + 8)(x − 2) = 0',s:[['x + 8 = 0','x = −8'],['x − 2 = 0','x = 2']],a:'x = −8, 2'},
+  {q:'x(3x − 6) = 0',s:[['x = 0','x = 0'],['3x − 6 = 0','3x = 6, so x = 2']],a:'x = 0, 2'}],
+ // 7.5 factor first
+ [{q:'2x^2 − 14x = 0',s:[['Factor out the GCF','2x(x − 7) = 0'],['Set each factor = 0','2x = 0 and x − 7 = 0']],a:'x = 0, 7'}],
+ // 7.6 grouping
+ [{q:'x^3 + 2x^2 + 3x + 6',s:[['Split into 2 groups','(x^3 + 2x^2) + (3x + 6)'],['GCF out of each group','x^2(x + 2) + 3(x + 2)'],['Matching ( ) comes out once','(x^2 + 3)(x + 2)']],a:'(x^2 + 3)(x + 2)'},
+  {q:'2x^3 − 6x^2 − 5x + 15',s:[['Split into 2 groups','(2x^3 − 6x^2) + (−5x + 15)'],['GCF out of each (3rd term negative, so take out −5)','2x^2(x − 3) − 5(x − 3)'],['Matching ( ) comes out once','(2x^2 − 5)(x − 3)']],a:'(2x^2 − 5)(x − 3)'}],
+ // 7.6 solving
+ [{q:'x^2 + 5x + 2x + 10 = 0',s:[['GCF of each group','x(x + 5) + 2(x + 5) = 0'],['Pull out the ( )','(x + 2)(x + 5) = 0'],['Set each = 0','x = −2 and x = −5']],a:'x = −2, −5'}],
+ // 7.9 a = 1
+ [{q:'x^2 + 9x + 20',s:[['× to 20 and + to 9','4 and 5'],['Put them in the ( )','(x + 4)(x + 5)']],a:'(x + 4)(x + 5)'},
+  {q:'x^2 − 2x − 24',s:[['c is −, so the signs are different','one +, one −'],['× to −24 and + to −2','−6 and 4'],['Put them in the ( )','(x − 6)(x + 4)']],a:'(x − 6)(x + 4)'}],
+ // 7.9 a > 1
+ [{q:'3x^2 − x − 2',s:[['a · c','3 · (−2) = −6'],['× to −6 and + to −1','−3 and 2'],['Split −x','3x^2 − 3x + 2x − 2'],['Grouping','3x(x − 1) + 2(x − 1)']],a:'(3x + 2)(x − 1)'},
+  {q:'2x^2 + 5x − 3',s:[['a · c','2 · (−3) = −6'],['× to −6 and + to 5','6 and −1'],['Split 5x','2x^2 + 6x − x − 3'],['Grouping','2x(x + 3) − 1(x + 3)']],a:'(2x − 1)(x + 3)'}],
+ // 7.9 factor & solve
+ [{q:'x^2 − 3x − 10 = 0',s:[['× to −10 and + to −3','−5 and 2'],['Factor','(x − 5)(x + 2) = 0'],['ZPP','x − 5 = 0 and x + 2 = 0']],a:'x = 5, −2'},
+  {q:'2x^2 + 7x + 3 = 0',s:[['ac = 6: × to 6 and + to 7','6 and 1'],['Split, then group','2x(x + 3) + 1(x + 3) = 0'],['Factor','(2x + 1)(x + 3) = 0'],['ZPP','2x + 1 = 0 and x + 3 = 0']],a:'x = −'+fr(1,2)+', −3'}]
+];
+let WI=0;
+const more=exs=>!exs||!exs.length?'':`<div class="more"><button type="button" class="btn moreB" aria-expanded="false">➕ Need more examples? Show ${exs.length} more</button>
+ <div class="moreL" hidden><div class="why" style="text-align:left">Try each step in your notes packet first, then press <b>Next step</b> to check yourself.</div>
+ ${exs.map((e,i)=>`<div class="mex"><div class="pt">Example ${i+1}: ${T(e.q)}</div>
+  ${e.s.map(([l,m],j)=>`<div class="step mstep" hidden><span class="sn">${j+1}</span><span class="sl">${T(l)}</span><span class="sm">${T(m)}</span></div>`).join('')}
+  <div class="res mstep" hidden>Answer: <span class="boxed">${T(e.a)}</span>${e.x||''}</div>
+  <div class="ctl"><button type="button" class="chk nxs">Next step</button><button type="button" class="show alls">Show all steps</button></div></div>`).join('')}</div></div>`;
+const watch=(inner)=>`<div class="box watch"><div class="tag">Watch Me</div>${inner}${more(MORE[WI++])}</div>`;
+
+function graph({xmin=-5,xmax=5,ymin=-1,ymax=10,w=230,h=230,fn=null,pts=[],color='var(--blue)',hide=false,labels=true}){
+  const sx=x=>(x-xmin)/(xmax-xmin)*w, sy=y=>h-(y-ymin)/(ymax-ymin)*h;
+  let g='';
+  for(let x=xmin;x<=xmax;x++)g+=`<line x1="${sx(x)}" y1="0" x2="${sx(x)}" y2="${h}" class="gl"/>`;
+  for(let y=ymin;y<=ymax;y++)g+=`<line x1="0" y1="${sy(y)}" x2="${w}" y2="${sy(y)}" class="gl"/>`;
+  g+=`<line x1="0" y1="${sy(0)}" x2="${w}" y2="${sy(0)}" class="ax"/><line x1="${sx(0)}" y1="0" x2="${sx(0)}" y2="${h}" class="ax"/>`;
+  if(labels){for(let x=xmin;x<=xmax;x++)if(x&&x%2===0)g+=`<text x="${sx(x)}" y="${sy(0)+12}" class="tk" text-anchor="middle">${x}</text>`;
+    for(let y=ymin;y<=ymax;y++)if(y&&y%2===0)g+=`<text x="${sx(0)-4}" y="${sy(y)+3}" class="tk" text-anchor="end">${y}</text>`;}
+  let c='';
+  if(fn){let d='',pen=false;for(let i=0;i<=400;i++){const x=xmin+(xmax-xmin)*i/400,y=fn(x);if(!isFinite(y)||y>ymax+.5||y<ymin-.5){pen=false;continue}d+=`${pen?'L':'M'}${sx(x).toFixed(1)},${sy(y).toFixed(1)} `;pen=true}
+    c+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="2.5"/>`;}
+  for(const [x,y] of pts)c+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="4" fill="${color}"/>`;
+  return `<svg class="graph" width="${w}" height="${h}" viewBox="-2 -2 ${w+4} ${h+4}" role="img" aria-label="graph">${g}<g class="${hide?'keyonly':''}">${c}</g></svg>`;
+}
+const table=(xs,ys,notes)=>`<table class="xy"><tr><th>x</th><th>y</th>${notes?'<th class="nt" style="background:none;border:0"></th>':''}</tr>${xs.map((x,i)=>`<tr><td>${x}</td><td>${ys[i]}</td>${notes?`<td class="nt">${notes[i]??''}</td>`:''}</tr>`).join('')}</table>`;
+
+/* ---------- Unit 7 helpers ---------- */
+// wide answer box for whole expressions. a = "std:..." (expanded, standard form), "fac:..." (factored), "set:..." (solutions), or plain
+const pin=(a,w)=>{const show=a.replace(/^\w+:/,'').replace(/,(?=\S)/g,', ');w=w||Math.max(a.startsWith('set:')?10:7,show.length*.62+2.5);
+  return `<span class="pw"><input class="in wide" data-a="${esc(a)}" data-show="${esc(show)}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer"><span class="pv" aria-hidden="true"></span></span>`};
+const lab=(l,h)=>`<span>${l}</span><span>${h}</span>`;
+const lns=(...rows)=>`<div class="ln">${rows.join('')}</div>`;
+function box({top,left,cells,tint=null}){
+  return `<table class="mbox"><tr><th class="corner"></th>${top.map(t=>`<th>${T(t)}</th>`).join('')}</tr>${left.map((l,r)=>`<tr><th>${T(l)}</th>${cells[r].map((c,j)=>`<td class="${tint?tint[r][j]:''}">${T(c)}</td>`).join('')}</tr>`).join('')}</table>`}
+const rainbow=()=>{const t=(x,s)=>`<text x="${x}" y="72" text-anchor="middle" font-size="22" font-weight="600" fill="currentColor">${s}</text>`,l=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="8" fill="#1f3a5f"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${n}</text>`,a=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>`;
+  return `<svg class="rainbow" width="180" height="130" viewBox="0 0 180 130" role="img" aria-label="Rainbow arcs: x times x, x times 3, negative 4 times x, negative 4 times 3">${a('M24,50 Q63,14 102,50','#1a73e8')}${a('M24,50 Q77,-12 130,50','#1a73e8')}${a('M54,80 Q78,112 102,80','#e53935')}${a('M54,80 Q92,128 130,80','#e53935')}${l(63,32,1)}${l(77,19,2)}${l(78,96,3)}${l(92,104,4)}${t(10,'(')}${t(24,'x')}${t(54,'− 4')}${t(76,')')}${t(88,'(')}${t(102,'x')}${t(130,'+ 3')}${t(152,')')}</svg>`};
+const DEG=['Constant','Linear','Quadratic','Cubic','Quartic','Quintic'],TRM=['Monomial','Binomial','Trinomial','Polynomial'];
+
+/* ---------- slides ---------- */
+const S=[];
+const NAV={start:'Start',vocab:'7.1 Standard form',classify:'7.1 Classifying','add-sub':'7.1 Add & subtract',multiply:'7.2 Multiplying',special:'7.2 Special products','box-area':'7.2 Boxes & area',gcf:'7.5 GCF',zpp:'7.5 ZPP',grouping:'7.6 Grouping','solve-group':'7.6 Solving','factor-a1':'7.9 Trinomials a = 1',trinomials:'7.9 Trinomials a > 1','factor-solve':'7.9 Factor & solve',summary:'Summary',finish:'Finish'};
+const add=(id,code,title,html,beats)=>S.push({id,code,title,html,beats});
+
+SID='start';
+add('start','7','Start here',`
+<p style="font-size:18px;margin-top:0">These are the Unit 7 notes, read out loud. Use them if you missed class or want a redo.</p>
+<div class="packet"><span class="pi" aria-hidden="true">📝</span><div><b>Get your Unit 7 notes packet before you press ▶.</b> Complete it as you watch: copy each example and each step into your packet as it shows up. <a href="packet/Unit7_Notes_Student.pdf" target="_blank" rel="noopener">Print or open the packet</a></div></div>
+<div class="how">
+  <div><b>1. Listen &amp; write</b>Press ▶ at the bottom. Each step appears and lights up as it's explained. Write it in your packet.</div>
+  <div><b>2. Try it</b>At each Your Turn, the video pauses. Work the problems in your packet, then type your answers in the boxes and press <b>Check</b>.</div>
+  <div><b>3. Show your teacher</b>Finish at the last page and copy your score.</div>
+</div>
+<div class="note"><b>How to type your answers</b><br>Exponents: use <b>^</b> &nbsp;→&nbsp; <b>x^2 - 3x + 5</b> shows as ${T('x^2 − 3x + 5')}<br>Fractions: use <b>/</b> &nbsp;→&nbsp; <b>-7/2</b> &nbsp;&nbsp; More than one answer: use commas &nbsp;→&nbsp; <b>3, -2</b></div>
+<h3 style="color:var(--navy);margin:18px 0 8px">Unit 7 cheat sheet</h3>
+<div class="cards">
+  <div class="card"><div class="cn">Add</div><div class="cw">Combine<br><b>like terms</b></div><div class="cm">3x + 5x = 8x</div></div>
+  <div class="card"><div class="cn">Subtract</div><div class="cw"><b>Change every sign</b><br>in the 2nd ( )</div><div class="cm">−(x − 4)<br>= −x + 4</div></div>
+  <div class="card"><div class="cn">Multiply</div><div class="cw">Every term times<br><b>every term</b> (box!)</div><div class="cm">(x+2)(x+3)<br>= ${T('x^2')}+5x+6</div></div>
+  <div class="card"><div class="cn">Factor</div><div class="cw"><b>Un-multiply.</b><br>GCF first!</div><div class="cm">6x + 9<br>= 3(2x + 3)</div></div>
+  <div class="card"><div class="cn">ZPP</div><div class="cw">= 0? Set <b>each</b><br>factor = 0</div><div class="cm">x(x − 5) = 0<br>x = 0, 5</div></div>
+</div>`,[
+{s:"Welcome to Unit 7, Polynomials."},
+{s:"Before you start, get out your Unit 7 notes packet. Fill it in as you watch. Copy each example and each step into your packet as it shows up."},
+{s:"On every page, press play to hear the lesson. The steps will show up one at a time."},
+{s:"Then you get to practice. Type your answer in the boxes and press Check. If you get stuck, you'll get a hint."},
+{s:"To type an exponent, use the caret key, shift 6. So x squared is x, caret, 2. Use a slash for fractions, and commas between answers."},
+{s:"At the end, copy your score and send it to your teacher. Press Next to start lesson 7.1."}]);
+
+SID='v71a';
+add('vocab','7.1','Polynomial in standard form',`
+<div class="polyex b" data-b="1"><div class="pbig"><span class="t"><span class="lc">5</span>x<sup class="dg">4</sup></span><span class="t">− 3x<sup>2</sup></span><span class="t">+ x</span><span class="t cst">− 7</span></div>
+ <div class="why">This polynomial has <b>4 terms</b> (pieces split by + and −)</div></div>
+<table class="vocab">
+ <tr class="b" data-b="2"><td>Like terms</td><td>Same variable <b>and</b> same exponent</td><td>${T('6x^4 &amp; 3x^4')} ✓ &nbsp; ${T('6x^2 &amp; 3x')} ✗</td></tr>
+ <tr class="b" data-b="3"><td>Standard form</td><td><b>Biggest exponent first</b>, then go down</td><td>${T('5x^4 − 3x^2 + x − 7')}</td></tr>
+ <tr class="b" data-b="4"><td>Degree</td><td>The <b>biggest exponent</b></td><td>degree = <b class="hlb">4</b></td></tr>
+ <tr class="b" data-b="5"><td>Leading coef.</td><td>Number in front of the <b>first</b> term</td><td>leading coef. = <b class="hlb">5</b></td></tr>
+ <tr class="b" data-b="6"><td>Constant</td><td>Just a number, no variable</td><td>constant = <b class="hlb">−7</b></td></tr>
+</table>
+${watch(`<div class="pt b" data-b="7">${T('5 + 2x − 3x^2 − 7x^3')} <span class="why">Is it in standard form?</span></div>
+${step(1,'Biggest exponent first?','No. The 5 has no x, so it goes <b>last</b>',8)}${step(2,'Re-order. The sign stays with its term!','−7x^3 − 3x^2 + 2x + 5',9)}${step(3,'Leading coefficient &amp; degree','leading coef. = −7, degree = 3',10)}${res('−7x^3 − 3x^2 + 2x + 5',11)}`)}
+${turn([
+ {n:1,wide:true,q:'7x^3 − 3x^2 + '+fr(1,2)+'x + 5',hint:'The exponents go 3, 2, 1, 0: already biggest first. The leading coefficient is the number in front of the first term.',
+  a:lns(lab('Standard form?',chs(['Yes','No'],'Yes')),lab('Leading coef.',pin('7',4)),lab('Degree',pin('3',4)))},
+ {n:2,wide:true,q:'a^3 − 4a^7 + 9 − '+fr(2,3)+'a^12',hint:'Biggest exponent is 12, so −⅔a^12 goes first. Type it as -2/3a^12 - 4a^7 + a^3 + 9. Keep each sign with its term.',
+  a:lns(lab('Standard form?',chs(['Yes','No'],'No')),lab('Standard form',pin('std:-2/3a^12-4a^7+a^3+9',16)),lab('Leading coef.',pin('-2/3',4)),lab('Degree',pin('12',4)))}])}`,[
+{s:"Lesson 7.1. Polynomial in standard form. First, some vocabulary."},
+{b:1,s:"Here's a polynomial: 5 x to the 4th, minus 3 x squared, plus x, minus 7. Each piece is called a term. They're split up by the plus and minus signs, so this one has 4 terms."},
+{b:2,s:"Like terms have the same variable and the same exponent. 6 x to the 4th and 3 x to the 4th are like terms. 6 x squared and 3 x are not."},
+{b:3,s:"Standard form means the biggest exponent goes first, then they go down."},
+{b:4,s:"The degree is the biggest exponent. Here it's 4."},
+{b:5,s:"The leading coefficient is the number in front of the first term. Here it's 5."},
+{b:6,s:"A constant is just a number with no variable. Here it's negative 7."},
+{b:7,s:"Let's look at one. 5, plus 2 x, minus 3 x squared, minus 7 x cubed. Is it in standard form?"},
+{b:8,s:"Step 1. No. The 5 has no x at all, so it should go last, not first."},
+{b:9,s:"Step 2. Re-order from the biggest exponent down. Be careful: each sign stays with its term. Negative 7 x cubed, minus 3 x squared, plus 2 x, plus 5."},
+{b:10,s:"Step 3. The leading coefficient is negative 7, and the degree is 3."},
+{b:11,s:"So in standard form, it's negative 7 x cubed, minus 3 x squared, plus 2 x, plus 5."},
+{s:"Your turn. Try problems 1 and 2. Remember to type exponents with the caret key."}]);
+
+SID='v71b';
+add('classify','7.1','Classifying polynomials',`
+${rule('Name it by <u>degree</u>, then by <u>number of terms</u>.','','Put it in standard form first. Example: 5x^2 − 2x + 1 → <b>quadratic trinomial</b>',1)}
+<div class="two">
+ <table class="ntab b" data-b="2"><tr><th colspan="3">By DEGREE (biggest exponent)</th></tr>
+  <tr><td>0</td><td><b>Constant</b></td><td>5</td></tr><tr><td>1</td><td><b>Linear</b></td><td>5x</td></tr><tr><td>2</td><td><b>Quadratic</b></td><td>${T('5x^2')}</td></tr>
+  <tr><td>3</td><td><b>Cubic</b></td><td>${T('5x^3')}</td></tr><tr><td>4</td><td><b>Quartic</b></td><td>${T('5x^4')}</td></tr><tr><td>5</td><td><b>Quintic</b></td><td>${T('5x^5')}</td></tr>
+  <tr><td>6+</td><td><b>6th degree</b>, 7th…</td><td>${T('5x^6')}</td></tr></table>
+ <table class="ntab b" data-b="3"><tr><th colspan="3">By # of TERMS</th></tr>
+  <tr><td>1</td><td><b>Monomial</b></td><td>${T('3x^4')}</td></tr><tr><td>2</td><td><b>Binomial</b></td><td>2n + 5</td></tr>
+  <tr><td>3</td><td><b>Trinomial</b></td><td>${T('5x^2 − 2x + 1')}</td></tr><tr><td>4+</td><td><b>Polynomial</b> with ___ terms</td><td>${T('x^3+x^2+x+1')}</td></tr></table>
+</div>
+${watch(`<div class="pt b" data-b="4">${T('3x + 5x^2 − 7x − 2x^2')}</div>
+${step(1,'Combine like terms','5x^2 − 2x^2 = 3x^2 and 3x − 7x = −4x',5)}${step(2,'Standard form','3x^2 − 4x',6)}${step(3,'Degree 2? 2 terms?','quadratic · binomial',7)}${res('quadratic binomial',8)}`)}
+${turn([
+ {n:1,wide:true,q:'x^2 − 2x − 8',hint:'Biggest exponent is 2. Count the terms: x², −2x, −8.',a:lns(lab('Degree name',chs(DEG,'Quadratic')),lab('Terms name',chs(TRM,'Trinomial')))},
+ {n:2,wide:true,q:'2x + 3',hint:'x is x to the 1st, so the degree is 1. Two terms.',a:lns(lab('Degree name',chs(DEG,'Linear')),lab('Terms name',chs(TRM,'Binomial')))},
+ {n:3,wide:true,q:'x + 7x^4 − 3x^2 − 5 + 6x^3',hint:'Standard form: 7x^4 + 6x^3 - 3x^2 + x - 5. Degree 4. That is 5 terms, so it is a polynomial with 5 terms.',a:lns(lab('Standard form',pin('std:7x^4+6x^3-3x^2+x-5',15)),lab('Degree name',chs(DEG,'Quartic')),lab('Terms name',chs(TRM,'Polynomial')))},
+ {n:4,wide:true,q:'y^3 − 2y^5 − 8y^2 − y + y^3 + 7y^5 + y',hint:'Combine first: −2y^5 + 7y^5 = 5y^5, y^3 + y^3 = 2y^3, −y + y = 0. Then name it.',a:lns(lab('Standard form',pin('std:5y^5+2y^3-8y^2',12)),lab('Degree name',chs(DEG,'Quintic')),lab('Terms name',chs(TRM,'Trinomial')))}])}`,[
+{s:"Still lesson 7.1. Classifying polynomials."},
+{b:1,s:"We name a polynomial two ways: by its degree, and by its number of terms. Always put it in standard form first."},
+{b:2,s:"By degree. Degree 0 is a constant. 1 is linear. 2 is quadratic. 3 is cubic. 4 is quartic. 5 is quintic. After that, just say 6th degree, 7th degree, and so on."},
+{b:3,s:"By number of terms. 1 term is a monomial. 2 terms is a binomial. 3 terms is a trinomial. 4 or more, just say polynomial with that many terms."},
+{b:4,s:"Let's do one. 3 x, plus 5 x squared, minus 7 x, minus 2 x squared."},
+{b:5,s:"Step 1. Combine like terms. 5 x squared minus 2 x squared is 3 x squared. 3 x minus 7 x is negative 4 x."},
+{b:6,s:"Step 2. Standard form. 3 x squared minus 4 x."},
+{b:7,s:"Step 3. The degree is 2, so it's quadratic. There are 2 terms, so it's a binomial."},
+{b:8,s:"Our answer: a quadratic binomial."},
+{s:"Your turn. Try problems 1 through 4. Pick the degree name and the terms name for each one."}]);
+
+SID='v71c';
+add('add-sub','7.1','Adding & subtracting polynomials',`
+<div class="two">
+ <div class="cmp lin b" data-b="1"><div class="ch1" style="color:var(--green)">ADDING</div><div class="cbig">Drop the ( ) and <b>combine like terms</b></div></div>
+ <div class="cmp dec b" data-b="2"><div class="ch1" style="color:var(--red)">SUBTRACTING</div><div class="cbig"><b>Change every sign</b> in the 2nd ( ), then add</div></div>
+</div>
+${watch(`<div class="two">
+ <div><div class="pt b" data-b="3">${T('(2x^3 + 5x) + (3x − 6x^3)')}</div>
+  ${step(1,'Drop the ( )','2x^3 + 5x + 3x − 6x^3',4)}${step(2,'Combine like terms','−4x^3 and 8x',5)}${res('−4x^3 + 8x',6)}</div>
+ <div><div class="pt b" data-b="7">${T('(a^2 − 3 + 3a^3) <span class="red">−</span> (6a^3 − 5 + 7a^2)')}</div>
+  ${step(1,'Change every sign','a^2 − 3 + 3a^3 <span class="red">− 6a^3 + 5 − 7a^2</span>',8)}${step(2,'Combine like terms','−3a^3, −6a^2, and 2',9)}${res('−3a^3 − 6a^2 + 2',10)}</div></div>`)}
+${turn([
+ {n:1,q:'(4v − 2v^3 − 3v^4) + (1 + 8v + 4v^3)',a:pin('std:-3v^4+2v^3+12v+1'),hint:'v^4: −3. v^3: −2 + 4. v: 4 + 8. Number: 1. Biggest exponent first.'},
+ {n:2,q:'(5x^2 + 2x − 1) + (x^2 − 6x + 4)',a:pin('std:6x^2-4x+3'),hint:'x²: 5 + 1. x: 2 − 6. Numbers: −1 + 4.'},
+ {n:3,q:'(x^3 − 2x^2 + 5) − (x^3 + 5x − 7)',a:pin('std:-2x^2-5x+12'),hint:'Change the signs: −x³ − 5x + 7. Then x³ − x³ = 0 and 5 + 7 = 12.'},
+ {n:4,q:'(4y^2 + 3y) − (y^2 − 2y + 6)',a:pin('std:3y^2+5y-6'),hint:'Change the signs: −y² + 2y − 6. Then combine.'}])}`,[
+{s:"Lesson 7.1, continued. Adding and subtracting polynomials."},
+{b:1,s:"To add polynomials, drop the parentheses and combine like terms."},
+{b:2,s:"To subtract, change every sign in the second set of parentheses first. Then add like normal."},
+{b:3,s:"First example. 2 x cubed plus 5 x, plus, 3 x minus 6 x cubed."},
+{b:4,s:"Step 1. It's adding, so just drop the parentheses."},
+{b:5,s:"Step 2. Combine like terms. 2 x cubed minus 6 x cubed is negative 4 x cubed. 5 x plus 3 x is 8 x."},
+{b:6,s:"The answer is negative 4 x cubed plus 8 x."},
+{b:7,s:"Now a subtraction. The first group is a squared, minus 3, plus 3 a cubed. Then we subtract the second group: 6 a cubed, minus 5, plus 7 a squared."},
+{b:8,s:"Step 1. Change every sign in the second group. Plus 6 a cubed becomes minus. Minus 5 becomes plus. Plus 7 a squared becomes minus."},
+{b:9,s:"Step 2. Combine like terms. 3 a cubed minus 6 a cubed is negative 3 a cubed. a squared minus 7 a squared is negative 6 a squared. Negative 3 plus 5 is 2."},
+{b:10,s:"In standard form: negative 3 a cubed, minus 6 a squared, plus 2."},
+{s:"Your turn. Try problems 1 through 4. Write your answers in standard form."}]);
+
+SID='v72a';
+add('multiply','7.2','Multiplying polynomials',`
+${rule('Multiply <u>every</u> term by <u>every</u> term.','','Watch the signs. Then combine like terms and write it in standard form.',1)}
+${watch(`<div class="two">
+ <div class="b" data-b="2"><div class="pt">5(3x − 2)</div><div class="why" style="text-align:left">5 · 3x and 5 · (−2)</div><span class="boxed">15x − 10</span></div>
+ <div class="b" data-b="3"><div class="pt">−(−4x + 2)</div><div class="why" style="text-align:left">The − is really −1: −1 · (−4x) and −1 · 2</div><span class="boxed">4x − 2</span></div></div>`)}
+${watch(`<div class="pt b" data-b="4">(x − 4)(x + 3) <span class="why">Two binomials? There's more than one way. Pick the one you like!</span></div>
+<div class="two">
+ <div class="meth b" data-b="5"><div class="mh">Method A: Rainbow</div>
+  <div class="mrow">${rainbow()}<div class="mlist"><div class="b" data-b="6"><span class="sn">1</span> ${T('x · x = x^2')}</div><div class="b" data-b="6"><span class="sn">2</span> x · 3 = 3x</div><div class="b" data-b="7"><span class="sn">3</span> −4 · x = −4x</div><div class="b" data-b="7"><span class="sn">4</span> −4 · 3 = −12</div></div></div>
+  <div class="mres b" data-b="8">${T('x^2 + 3x − 4x − 12')}</div></div>
+ <div class="meth b" data-b="9"><div class="mh">Method B: Box</div>
+  <div style="display:flex;justify-content:center">${box({top:['x','+3'],left:['x','−4'],cells:[['x^2','3x'],['−4x','−12']],tint:[['','k1'],['k1','']]})}</div>
+  <div class="why" style="text-align:center">One ( ) on top, one on the side. Multiply to fill each square.</div></div></div>
+${step('✓','Either way: combine like terms','3x − 4x = −x',10)}${res('x^2 − x − 12',11)}`)}
+${turn([
+ {n:1,q:'(n + 2)(n − 4)',a:pin('std:n^2-2n-8'),hint:'n · n = n², n · (−4) = −4n, 2 · n = 2n, 2 · (−4) = −8. Combine −4n + 2n.'},
+ {n:2,q:'(x − 3)(x + 3)',a:pin('std:x^2-9'),hint:'x², 3x, −3x, −9. The 3x and −3x cancel out.'},
+ {n:3,q:'(2x^2 − 6)(5x^2 + 3)',a:pin('std:10x^4-24x^2-18'),hint:'10x⁴, 6x², −30x², −18. Combine 6x² − 30x².'},
+ {n:4,q:'(3x + 1)(x − 5)',a:pin('std:3x^2-14x-5'),hint:'3x², −15x, x, −5. Combine −15x + x.'}])}`,[
+{s:"Lesson 7.2. Multiplying polynomials."},
+{b:1,s:"The big idea: multiply every term by every term. Watch your signs, then combine like terms."},
+{b:2,s:"5 times the group 3 x minus 2. 5 times 3 x is 15 x. 5 times negative 2 is negative 10. So 15 x minus 10."},
+{b:3,s:"A negative sign in front of parentheses is really negative 1. Negative 1 times negative 4 x is 4 x. Negative 1 times 2 is negative 2. So 4 x minus 2."},
+{b:4,s:"Now two binomials. x minus 4, times x plus 3. There's more than one way to do this. Let's look at two methods, and you can pick the one you like."},
+{b:5,s:"Method A is the rainbow method. Draw arcs, like a rainbow, from each term in the first binomial to each term in the second."},
+{b:6,s:"Start with the x. Arc 1: x times x is x squared. Arc 2: x times 3 is 3 x."},
+{b:7,s:"Now the negative 4. Arc 3: negative 4 times x is negative 4 x. Arc 4: negative 4 times 3 is negative 12."},
+{b:8,s:"Write all four pieces: x squared, plus 3 x, minus 4 x, minus 12."},
+{b:9,s:"Method B is the box method. Put one binomial across the top and the other down the side. Multiply to fill each square. You get the same four pieces."},
+{b:10,s:"Either way, the last step is to combine like terms. 3 x minus 4 x is negative x."},
+{b:11,s:"The answer is x squared, minus x, minus 12."},
+{s:"Your turn. Try problems 1 through 4. Use whichever method you like best."}]);
+
+SID='v72b';
+add('special','7.2','Special products',`
+${rule('Squared means <u>times itself</u>. Write it out twice!','(x + 6)^2 = (x + 6)(x + 6)','<span class="red"><b>Trap:</b></span> (x + 6)^2 is <b>NOT</b> x^2 + 36. Don\'t forget the middle term.',1)}
+${watch(`<div class="two" style="align-items:center"><div>
+<div class="pt b" data-b="2">${T('(x + 6)^2')}</div>
+${step(1,'Write it out twice','(x + 6)(x + 6)',3)}${step(2,'Box it','x^2 + 6x + 6x + 36',4)}${step(3,'Combine like terms','6x + 6x = 12x',5)}${res('x^2 + 12x + 36',6)}</div>
+<div class="b" data-b="4" style="justify-self:center">${box({top:['x','+6'],left:['x','+6'],cells:[['x^2','6x'],['6x','36']],tint:[['','k1'],['k1','']]})}</div></div>`)}
+${turn([
+ {n:1,q:'(n − 1)^2',a:pin('std:n^2-2n+1'),hint:'(n − 1)(n − 1): n², −n, −n, +1.'},
+ {n:2,q:'(c + 7)^2',a:pin('std:c^2+14c+49'),hint:'(c + 7)(c + 7): c², 7c, 7c, 49.'},
+ {n:3,q:'(3x − 5)^2',a:pin('std:9x^2-30x+25'),hint:'(3x − 5)(3x − 5): 9x², −15x, −15x, +25.'}])}
+${rule('<u>Conjugates</u>: same binomials, opposite middle signs.','','The middle terms <b>cancel out</b>! This pattern helps a LOT with factoring later.',7)}
+<div class="diff b" data-b="8"><div><b>${T('(x + 6)^2')}</b> = (x + 6)(x <b class="hlb">+</b> 6)<br><span class="why">Same signs: middle terms <b>add</b></span><br><b>${T('x^2 + 12x + 36')}</b></div><div class="ne">≠</div><div><b>(x + 6)(x <b class="red">−</b> 6)</b><br><span class="why">Opposite signs: middle terms <b>cancel</b></span><br><b>${T('x^2 − 36')}</b></div></div>
+${watch(`<div class="two" style="align-items:center"><div>
+<div class="pt b" data-b="9">(x + 6)(x − 6)</div>
+${step(1,'Box it','x^2 − 6x + 6x − 36',10)}${step(2,'Middle terms cancel','−6x + 6x = 0',11)}${res('x^2 − 36',12)}</div>
+<div class="b" data-b="10" style="justify-self:center">${box({top:['x','−6'],left:['x','+6'],cells:[['x^2','−6x'],['6x','−36']],tint:[['','k2'],['k2','']]})}</div></div>`)}
+${turn([
+ {n:4,q:'(x − 5)(x + 5)',a:pin('std:x^2-25'),hint:'The middle terms cancel. x · x and −5 · 5.'},
+ {n:5,q:'(n + 8)(n − 8)',a:pin('std:n^2-64'),hint:'The middle terms cancel. n · n and 8 · (−8).'},
+ {n:6,q:'(2x − 3)(2x + 3)',a:pin('std:4x^2-9'),hint:'2x · 2x = 4x². −3 · 3 = −9. The middle terms cancel.'}])}`,[
+{s:"Lesson 7.2, continued. Special products."},
+{b:1,s:"When a binomial is squared, it means times itself. Always write it out twice. Watch out for the trap: x plus 6, squared, is not x squared plus 36. You'd be missing the middle term."},
+{b:2,s:"Let's do x plus 6, squared."},
+{b:3,s:"Step 1. Write it out twice. x plus 6, times x plus 6."},
+{b:4,s:"Step 2. Box it. x squared, 6 x, 6 x, and 36."},
+{b:5,s:"Step 3. Combine like terms. 6 x plus 6 x is 12 x."},
+{b:6,s:"The answer is x squared, plus 12 x, plus 36."},
+{s:"Your turn. Try problems 1, 2, and 3."},
+{b:7,s:"Next, conjugates. Conjugates are two binomials that are the same, except for the middle sign. One is plus and one is minus. Something special happens: the middle terms cancel out."},
+{b:8,s:"Be careful. x plus 6, squared, is not the same as x plus 6, times x minus 6. When you square it, both signs are plus, so the middle terms add up to 12 x. With conjugates, one sign is plus and one is minus, so the middle terms cancel."},
+{b:9,s:"Let's look at x plus 6, times x minus 6."},
+{b:10,s:"Step 1. Box it. x squared, negative 6 x, 6 x, and negative 36."},
+{b:11,s:"Step 2. Negative 6 x plus 6 x is zero. They cancel!"},
+{b:12,s:"The answer is just x squared minus 36. Remember this pattern, because it helps a lot when we start factoring."},
+{s:"Your turn. Try problems 4, 5, and 6."}]);
+
+SID='v72c';
+add('box-area','7.2','Bigger boxes, perimeter & area',`
+${watch(`<div class="pt b" data-b="1">${T('(3x + 2)(6x^2 − x + 4)')} <span class="why">More terms? Make the box bigger.</span></div>
+<div class="two" style="align-items:center"><div>
+${step(1,'Fill all 6 squares','18x^3, −3x^2, 12x, 12x^2, −2x, 8',2)}${step(2,'Combine like terms','−3x^2 + 12x^2 = 9x^2 and 12x − 2x = 10x',3)}${res('18x^3 + 9x^2 + 10x + 8',4)}</div>
+<div class="b" data-b="2" style="justify-self:center">${box({top:['6x^2','−x','+4'],left:['3x','+2'],cells:[['18x^3','−3x^2','12x'],['12x^2','−2x','8']],tint:[['','k1','k2'],['k1','k2','']]})}</div></div>`)}
+${turn([{n:1,wide:true,q:'(x + 2)(x^2 + 3x − 1)',a:pin('std:x^3+5x^2+5x-2'),hint:'Top row (x): x³, 3x², −x. Bottom row (+2): 2x², 6x, −2. Combine 3x² + 2x² and −x + 6x.'}])}
+<div class="two">
+ <div class="cmp lin b" data-b="5"><div class="ch1" style="color:var(--green)">PERIMETER</div><div class="cbig">Distance <b>around</b>: P = 2L + 2W</div><div class="why">Units: m, cm, ft (not squared)</div></div>
+ <div class="cmp exp b" data-b="6"><div class="ch1" style="color:var(--blue)">AREA</div><div class="cbig">Space <b>inside</b>: A = L · W</div><div class="why">Units: <b>squared</b>: ${T('m^2, cm^2, ft^2')}</div></div>
+</div>
+${watch(`<div class="rectrow"><div class="rect b" data-b="7"><span class="rw">4x + 3 m</span><span class="rh">2x + 2 m</span></div><div style="flex:1">
+<div class="pt b" data-b="7" style="font-size:18px">Find the <b>perimeter</b>.</div>
+${step(1,'Plug into P = 2L + 2W','2(4x + 3) + 2(2x + 2)',8)}${step(2,'Distribute, then combine','8x + 6 + 4x + 4',9)}${res('P = 12x + 10 m',10)}</div></div>`)}
+${turn([{n:2,wide:true,q:'Find the <b>area</b> of the same rectangle (length 4x + 3 m, width 2x + 2 m).',a:lns(lab('A =',pin('std:8x^2+14x+6',10)),lab('Units',chs(['m','m²'],'m²'))),hint:'A = (4x + 3)(2x + 2). Box: 8x², 8x, 6x, 6. Area units are squared.'}])}`,[
+{s:"Lesson 7.2, continued. Bigger boxes, and perimeter and area."},
+{b:1,s:"When there are more terms, just make the box bigger. 3 x plus 2, times 6 x squared, minus x, plus 4. That's a 2 by 3 box."},
+{b:2,s:"Step 1. Fill all 6 squares. 18 x cubed, negative 3 x squared, 12 x. Then 12 x squared, negative 2 x, and 8."},
+{b:3,s:"Step 2. Combine like terms. They're on the diagonals. Negative 3 x squared plus 12 x squared is 9 x squared. 12 x minus 2 x is 10 x."},
+{b:4,s:"The answer is 18 x cubed, plus 9 x squared, plus 10 x, plus 8."},
+{s:"Your turn. Try problem 1."},
+{b:5,s:"Perimeter is the distance around a shape. For a rectangle, P equals 2 L plus 2 W. Perimeter units are not squared."},
+{b:6,s:"Area is the space inside. For a rectangle, A equals L times W. Area units are always squared."},
+{b:7,s:"This rectangle is 4 x plus 3 meters long, and 2 x plus 2 meters wide. Let's find the perimeter."},
+{b:8,s:"Step 1. Plug into the formula. 2 times 4 x plus 3, plus 2 times 2 x plus 2."},
+{b:9,s:"Step 2. Distribute. 8 x plus 6, plus 4 x plus 4. Then combine like terms."},
+{b:10,s:"The perimeter is 12 x plus 10 meters. Don't forget to write the units."},
+{s:"Your turn. Try problem 2. Find the area of the same rectangle, and pick the right units."}]);
+
+SID='v75a';
+add('gcf','7.5','Greatest common factor (GCF)',`
+${rule('<u>Factoring</u> = un-multiplying. Pull out what <u>every</u> term shares.','','<b>Numbers:</b> the biggest number that goes into all of them. <b>Variables:</b> the <b>smallest</b> exponent.',1)}
+${watch(`<div class="pt b" data-b="2">${T('15x^3 + 20x^2 − 25x')}</div>
+${step(1,'Biggest number into 15, 20, 25','5',3)}${step(2,'Smallest exponent of x','x^3, x^2, x^1 → x',4)}${step(3,'The GCF goes outside','5x( &nbsp;&nbsp;&nbsp;&nbsp; )',5)}${step(4,'Divide each term by the GCF','3x^2, 4x, and −5',6)}${res('5x(3x^2 + 4x − 5)',7)}`)}
+<div class="two"><div class="note b" data-b="8"><b>More examples:</b><br>${T('2n^2 − 6 = 2(n^2 − 3)')}<br>${T('2n^2 − n = n(2n − 1)')}</div>
+<div class="note b" data-b="9"><b>Whole term pulled out?</b> Leave a <b>1</b>.<br>${T('c^3 + c^2 + c = c(c^2 + c + <b>1</b>)')}</div></div>
+${turn([
+ {n:1,q:'3n^3 − 12n^2',a:pin('fac:3n^2(n-4)'),hint:'Biggest number into 3 and 12 is 3. Smallest exponent of n is 2. So the GCF is 3n².'},
+ {n:2,q:'21b^2 − 7b',a:pin('fac:7b(3b-1)'),hint:'GCF is 7b. 7b ÷ 7b = 1, so the last term is −1.'},
+ {n:3,q:'12a^2 − 6a + 9',a:pin('fac:3(4a^2-2a+3)'),hint:'9 has no a, so only a number comes out. Biggest number into 12, 6, 9 is 3.'},
+ {n:4,q:'10x^3 + 12x^2 + 18x',a:pin('fac:2x(5x^2+6x+9)'),hint:'Biggest number into 10, 12, 18 is 2. Smallest exponent of x is 1.'},
+ {n:5,q:'12x^5 + 18x^4',a:pin('fac:6x^4(2x+3)'),hint:'Biggest number into 12 and 18 is 6. Smallest exponent is 4.'},
+ {n:6,q:'20x^4 + 10x^2',a:pin('fac:10x^2(2x^2+1)'),hint:'GCF is 10x². 10x² ÷ 10x² = 1, so leave a 1.'}])}`,[
+{s:"Lesson 7.5. The greatest common factor, or GCF."},
+{b:1,s:"Factoring is un-multiplying. We pull out whatever every term has in common. For numbers, find the biggest number that goes into all of them. For variables, take the smallest exponent."},
+{b:2,s:"Let's factor 15 x cubed, plus 20 x squared, minus 25 x."},
+{b:3,s:"Step 1. What's the biggest number that goes into 15, 20, and 25? It's 5."},
+{b:4,s:"Step 2. Every term has an x. The smallest exponent is 1, so we take one x."},
+{b:5,s:"Step 3. The GCF, 5 x, goes on the outside of the parentheses."},
+{b:6,s:"Step 4. Divide each term by 5 x. 15 x cubed divided by 5 x is 3 x squared. 20 x squared divided by 5 x is 4 x. Negative 25 x divided by 5 x is negative 5."},
+{b:7,s:"The answer is 5 x, times 3 x squared plus 4 x minus 5. You can check it by multiplying back."},
+{b:8,s:"Here are two more. 2 n squared minus 6 is 2 times n squared minus 3. And 2 n squared minus n is n times 2 n minus 1."},
+{b:9,s:"If you pull out a whole term, leave a 1 behind. c cubed plus c squared plus c is c times c squared plus c plus 1."},
+{s:"Your turn. Try problems 1 through 6. Type the GCF, then the parentheses, with no spaces needed."}]);
+
+SID='v75b';
+add('zpp','7.5','Zero product property (ZPP)',`
+${rule('If a · b = 0, then a = 0 <u>or</u> b = 0.','','Two things multiply to 0? One of them <b>has</b> to be 0. So set <b>each factor = 0</b> and solve.',1)}
+${watch(`<div class="exs">
+ <div class="exbox"><div class="exl">Example A</div><div class="pt b" data-b="2">(n − 7)(n + 1) = 0</div>
+  ${step(1,'First factor = 0','n − 7 = 0 → n = 7',3)}${step(2,'Second factor = 0','n + 1 = 0 → n = −1',4)}${res('n = 7, −1',5)}</div>
+ <div class="exbox"><div class="exl">Example B</div><div class="pt b" data-b="6">n(2n + 3)(n − 5) = 0</div>
+  ${step(1,'n = 0','n = 0',7)}${step(2,'2n + 3 = 0','2n = −3 → n = −'+fr(3,2),8)}${step(3,'n − 5 = 0','n = 5',9)}${res('n = 0, −'+fr(3,2)+', 5',10)}</div></div>`)}
+${turn([
+ {n:1,q:'(x + 3)(4x − 1) = 0',a:pin('set:-3,1/4'),hint:'x + 3 = 0 and 4x − 1 = 0. For the second: 4x = 1, so x = 1/4.'},
+ {n:2,q:'x(x − 4)(x + 1) = 0',a:pin('set:0,4,-1'),hint:'3 factors, so 3 answers. The x by itself gives x = 0.'},
+ {n:3,q:'(x − 2)(x + 9) = 0',a:pin('set:2,-9'),hint:'x − 2 = 0 and x + 9 = 0. The answer has the opposite sign.'}])}
+<h3 class="sub b" data-b="11">Not factored yet? Factor first (GCF), then ZPP.</h3>
+${watch(`<div class="pt b" data-b="11">${T('4x^2 + 12x = 0')}</div>
+${step(1,'Factor out the GCF','4x(x + 3) = 0',12)}${step(2,'Set each factor = 0','4x = 0 and x + 3 = 0',13)}${res('x = 0, −3',14)}`)}
+${turn([
+ {n:4,q:'3x^2 + 18x = 0',a:pin('set:0,-6'),hint:'GCF is 3x: 3x(x + 6) = 0. Then 3x = 0 and x + 6 = 0.'},
+ {n:5,q:'5x^2 − 10x = 0',a:pin('set:0,2'),hint:'GCF is 5x: 5x(x − 2) = 0.'}])}`,[
+{s:"Lesson 7.5, continued. The zero product property, or Z P P."},
+{b:1,s:"If two things multiply to zero, one of them has to be zero. So we set each factor equal to zero, and solve."},
+{b:2,s:"Example. n minus 7, times n plus 1, equals zero."},
+{b:3,s:"Step 1. Set the first factor equal to zero. n minus 7 equals zero, so n equals 7."},
+{b:4,s:"Step 2. Set the second factor equal to zero. n plus 1 equals zero, so n equals negative 1."},
+{b:5,s:"There are two answers: 7, and negative 1."},
+{b:6,s:"Here's one with three factors. n, times 2 n plus 3, times n minus 5, equals zero."},
+{b:7,s:"The first factor is just n, so n equals zero."},
+{b:8,s:"2 n plus 3 equals zero. Subtract 3, then divide by 2. n equals negative 3 halves."},
+{b:9,s:"n minus 5 equals zero, so n equals 5."},
+{b:10,s:"Three factors, so three answers."},
+{s:"Your turn. Try problems 1, 2, and 3. Separate your answers with commas."},
+{b:11,s:"What if it isn't factored yet? Factor it first. Look at 4 x squared plus 12 x equals zero."},
+{b:12,s:"Step 1. Factor out the GCF, 4 x. We get 4 x, times x plus 3, equals zero."},
+{b:13,s:"Step 2. Set each factor equal to zero. 4 x equals zero, and x plus 3 equals zero."},
+{b:14,s:"So x equals zero, or negative 3."},
+{s:"Your turn. Try problems 4 and 5. Factor first."}]);
+
+SID='v76a';
+add('grouping','7.6','Factor by grouping',`
+${rule('<u>4 terms</u>? Factor by grouping.','','<b>1</b> Split into 2 groups &nbsp; <b>2</b> GCF out of each group &nbsp; <b>3</b> Pull out the matching ( )',1)}
+${watch(`<div class="pt b" data-b="2">${T('6n^3 + 3n^2 + 8n + 4')}</div>
+${step(1,'Split into 2 groups','(6n^3 + 3n^2) + (8n + 4)',3)}${step(2,'GCF out of each group','3n^2<span class="k1">(2n + 1)</span> + 4<span class="k1">(2n + 1)</span>',4)}${step(3,'The matching ( ) comes out once','(3n^2 + 4)<span class="k1">(2n + 1)</span>',5)}${res('(3n^2 + 4)(2n + 1)',6)}`)}
+<div class="note b" data-b="7"><b>3rd term negative?</b> Pull out a <b>negative</b> GCF so the ( ) match:<br>${T('20x^3 − 12x^2 <b>− 15x + 9</b> → 4x^2(5x − 3) <b>− 3</b>(5x − 3)')}</div>
+${turn([
+ {n:1,q:'20x^3 − 12x^2 − 15x + 9',a:pin('fac:(4x^2-3)(5x-3)'),hint:'4x²(5x − 3) − 3(5x − 3). Then pull out (5x − 3).'},
+ {n:2,q:'x^3 + x^2 + x + 1',a:pin('fac:(x^2+1)(x+1)'),hint:'x²(x + 1) + 1(x + 1). The second group\'s GCF is just 1.'},
+ {n:3,q:'6x^3 − 9x^2 + 4x − 6',a:pin('fac:(3x^2+2)(2x-3)'),hint:'3x²(2x − 3) + 2(2x − 3).'},
+ {n:4,q:'7x^3 − 4x^2 + 7x − 4',a:pin('fac:(x^2+1)(7x-4)'),hint:'x²(7x − 4) + 1(7x − 4).'},
+ {n:5,q:'12x^5 + 4x^4 − 42x^3 − 14x^2 <span class="why">Challenge</span>',a:pin('fac:2x^2(2x^2-7)(3x+1)'),hint:'Take out 2x² from all 4 terms first: 2x²(6x³ + 2x² − 21x − 7). Then group what is inside.'}])}`,[
+{s:"Lesson 7.6. Factor by grouping."},
+{b:1,s:"When there are 4 terms, factor by grouping. Split the terms into 2 groups. Take the GCF out of each group. Then pull out the matching parentheses."},
+{b:2,s:"Example. 6 n cubed, plus 3 n squared, plus 8 n, plus 4."},
+{b:3,s:"Step 1. Split it into 2 groups. The first two terms, and the last two terms."},
+{b:4,s:"Step 2. Take the GCF out of each group. From the first group, 3 n squared comes out, leaving 2 n plus 1. From the second group, 4 comes out, also leaving 2 n plus 1. They match!"},
+{b:5,s:"Step 3. The matching parentheses, 2 n plus 1, come out once. What's left, 3 n squared plus 4, makes the other factor."},
+{b:6,s:"The answer is 3 n squared plus 4, times 2 n plus 1."},
+{b:7,s:"Tip. If the third term is negative, pull out a negative GCF from the second group, so the parentheses match."},
+{s:"Your turn. Try problems 1 through 4. Problem 5 is a challenge: take out the GCF of all 4 terms first."}]);
+
+SID='v76b';
+add('solve-group','7.6','Solving with grouping & ZPP',`
+<div class="order b" data-b="1"><div><span class="on">1</span>Factor (grouping)</div><div><span class="on">2</span>Set each factor = 0</div><div><span class="on">3</span>Solve each one</div></div>
+${watch(`<div class="two">
+ <div><div class="pt b" data-b="2">2x(x − 3) + 7(x − 3) = 0</div>
+  ${step(1,'Pull out the matching ( )','(2x + 7)(x − 3) = 0',3)}${step(2,'Set each = 0','2x + 7 = 0 and x − 3 = 0',4)}${step(3,'Solve','2x = −7 → x = −'+fr(7,2)+' and x = 3',5)}${res('x = −'+fr(7,2)+', 3',6)}</div>
+ <div><div class="pt b" data-b="7">${T('3x^2 + 12x + 5x + 20 = 0')}</div>
+  ${step(1,'GCF of each group','3x(x + 4) + 5(x + 4) = 0',8)}${step(2,'Pull out the ( )','(3x + 5)(x + 4) = 0',9)}${step(3,'Set each = 0, solve','3x = −5 → x = −'+fr(5,3)+' and x = −4',10)}${res('x = −'+fr(5,3)+', −4',11)}</div></div>`)}
+${turn([
+ {n:1,q:'x(x + 9) − 8(x + 9) = 0',a:pin('set:8,-9'),hint:'(x − 8)(x + 9) = 0.'},
+ {n:2,q:'x(x − 5) + 2(x − 5) = 0',a:pin('set:5,-2'),hint:'(x + 2)(x − 5) = 0.'},
+ {n:3,q:'4x^2 − 8x − 3x + 6 = 0',a:pin('set:3/4,2'),hint:'4x(x − 2) − 3(x − 2) = 0, so (4x − 3)(x − 2) = 0. 4x = 3 means x = 3/4.'},
+ {n:4,q:'x^2 + 3x + 4x + 12 = 0',a:pin('set:-3,-4'),hint:'x(x + 3) + 4(x + 3) = 0, so (x + 4)(x + 3) = 0.'}])}`,[
+{s:"Lesson 7.6, continued. Solving with grouping and the zero product property."},
+{b:1,s:"Three steps. Factor by grouping. Set each factor equal to zero. Then solve each one."},
+{b:2,s:"First example. 2 x times x minus 3, plus 7 times x minus 3, equals zero."},
+{b:3,s:"Step 1. Both parts have x minus 3. Pull it out. We get 2 x plus 7, times x minus 3, equals zero."},
+{b:4,s:"Step 2. Set each factor equal to zero."},
+{b:5,s:"Step 3. Solve. 2 x equals negative 7, so x equals negative 7 halves. And x equals 3."},
+{b:6,s:"The answers are negative 7 halves, and 3."},
+{b:7,s:"Second example. 3 x squared, plus 12 x, plus 5 x, plus 20, equals zero. That's 4 terms, so we group."},
+{b:8,s:"Step 1. The GCF of the first group is 3 x. The GCF of the second group is 5. Both leave x plus 4."},
+{b:9,s:"Step 2. Pull out x plus 4. We get 3 x plus 5, times x plus 4, equals zero."},
+{b:10,s:"Step 3. 3 x plus 5 equals zero gives x equals negative 5 thirds. x plus 4 equals zero gives x equals negative 4."},
+{b:11,s:"The answers are negative 5 thirds, and negative 4."},
+{s:"Your turn. Try problems 1 through 4."}]);
+
+SID='v79c';
+add('factor-a1','7.9','Factoring trinomials when a = 1',`
+${rule('x^2 + bx + c → (x + __)(x + __)','','Find two numbers that <b>multiply to c</b> and <b>add to b</b>. They go right into the ( ).',1)}
+<div class="two b" data-b="2"><div class="note" style="margin:0;text-align:center"><b>c is +</b> → same signs<br><span class="why">both + if b is +, both − if b is −</span></div><div class="note" style="margin:0;text-align:center"><b>c is −</b> → different signs<br><span class="why">one +, one −</span></div></div>
+${watch(`<div class="exs">
+ <div class="exbox"><div class="exl">Example A</div><div class="pt b" data-b="3">${T('x^2 + 5x + 6')}</div>
+  <div class="exrow b" data-b="4"><table class="ftab"><tr><th>× to 6</th><th>+</th></tr><tr><td>1, 6</td><td>7</td></tr><tr class="win"><td>2, 3</td><td>5 ✓</td></tr></table><div class="why" style="text-align:left">Multiply to 6<br>Add to 5<br>→ <b>2 and 3</b></div></div>
+  ${res('(x + 2)(x + 3)',5)}</div>
+ <div class="exbox"><div class="exl">Example B</div><div class="pt b" data-b="6">${T('x^2 − x − 12')}</div>
+  <div class="exrow b" data-b="7"><table class="ftab"><tr><th>× to −12</th><th>+</th></tr><tr><td>−6, 2</td><td>−4</td></tr><tr class="win"><td>−4, 3</td><td>−1 ✓</td></tr><tr><td>4, −3</td><td>1</td></tr></table><div class="why" style="text-align:left">Multiply to −12<br>Add to −1<br>→ <b>−4 and 3</b></div></div>
+  ${res('(x − 4)(x + 3)',8)}</div></div>
+<div class="note b" data-b="9">Check: multiply it back. ${T('(x + 2)(x + 3) = x^2 + 3x + 2x + 6 = x^2 + 5x + 6')} ✓</div>`)}
+${turn([
+ {n:1,q:'x^2 + 7x + 10',a:pin('fac:(x+2)(x+5)'),hint:'Which two numbers multiply to 10 and add to 7?'},
+ {n:2,q:'x^2 + 8x + 12',a:pin('fac:(x+2)(x+6)'),hint:'Multiply to 12, add to 8.'},
+ {n:3,q:'x^2 − 8x + 15',a:pin('fac:(x-3)(x-5)'),hint:'c is +, b is −, so both numbers are negative. Multiply to 15, add to −8.'},
+ {n:4,q:'x^2 + 2x − 15',a:pin('fac:(x+5)(x-3)'),hint:'c is −, so one number is + and one is −. Multiply to −15, add to 2.'},
+ {n:5,q:'x^2 − 5x − 14',a:pin('fac:(x-7)(x+2)'),hint:'Multiply to −14, add to −5.'},
+ {n:6,q:'x^2 − 9x + 18',a:pin('fac:(x-3)(x-6)'),hint:'Both negative. Multiply to 18, add to −9.'}])}`,[
+{s:"Lesson 7.9. Factoring trinomials. We'll start with the easier kind, when there's no number in front of x squared. That means a is 1."},
+{b:1,s:"For x squared plus b x plus c, find two numbers that multiply to c and add to b. Those two numbers go right into the parentheses."},
+{b:2,s:"Watch the signs. If c is positive, both numbers have the same sign: both plus if b is plus, both minus if b is minus. If c is negative, the numbers have different signs."},
+{b:3,s:"Example A. x squared, plus 5 x, plus 6."},
+{b:4,s:"We need two numbers that multiply to 6 and add to 5. 1 and 6 add to 7. 2 and 3 add to 5. That's it!"},
+{b:5,s:"So the answer is x plus 2, times x plus 3."},
+{b:6,s:"Example B. x squared, minus x, minus 12."},
+{b:7,s:"We need two numbers that multiply to negative 12 and add to negative 1. c is negative, so one is plus and one is minus. Negative 4 and 3 work."},
+{b:8,s:"So the answer is x minus 4, times x plus 3."},
+{b:9,s:"Always check by multiplying back. x plus 2, times x plus 3, gives x squared plus 5 x plus 6. It matches."},
+{s:"Your turn. Try problems 1 through 6."}]);
+
+SID='v79a';
+add('trinomials','7.9','Factoring trinomials when a > 1',`
+<div class="note" style="text-align:center">${T('ax^2 + bx + c')} with a number in front of ${T('x^2')}? Use the <b>ac method</b>.</div>
+<div class="order b" data-b="1">
+ <div><span class="on">1</span>Standard form. <b>GCF</b> out first</div><div><span class="on">2</span>Find <b>a · c</b></div>
+ <div><span class="on">3</span>Two numbers: <b>× to ac</b>, <b>+ to b</b></div><div><span class="on">4</span><b>Split</b> bx into those two</div><div><span class="on">5</span>Factor by <b>grouping</b></div></div>
+${watch(`<div class="pt b" data-b="2">${T('3x^2 − 7x − 6')} <span class="why">a = 3, b = −7, c = −6</span></div>
+<div class="two" style="align-items:center"><div>
+${step(2,'a · c','3 · (−6) = −18',3)}${step(3,'× to −18 and + to −7','2 and −9',4)}${step(4,'Split −7x','3x^2 + 2x − 9x − 6',5)}${step(5,'Grouping','x(3x + 2) − 3(3x + 2)',6)}${res('(x − 3)(3x + 2)',7)}</div>
+<table class="ftab b" data-b="4"><tr><th>× to −18</th><th>+</th></tr><tr><td>1, −18</td><td>−17</td></tr><tr><td>−1, 18</td><td>17</td></tr><tr class="win"><td>2, −9</td><td>−7 ✓</td></tr><tr><td>−2, 9</td><td>7</td></tr><tr><td>3, −6</td><td>−3</td></tr><tr><td>−3, 6</td><td>3</td></tr></table></div>`)}
+${turn([
+ {n:1,q:'5x^2 + 22x + 8',a:pin('fac:(x+4)(5x+2)'),hint:'ac = 40. 2 and 20 add to 22. Split: 5x² + 2x + 20x + 8, then group.'},
+ {n:2,q:'2x^2 + 7x + 3',a:pin('fac:(2x+1)(x+3)'),hint:'ac = 6. 1 and 6 add to 7. Split: 2x² + x + 6x + 3, then group.'},
+ {n:3,q:'3x^2 + 10x + 8',a:pin('fac:(3x+4)(x+2)'),hint:'ac = 24. 4 and 6 add to 10. Split: 3x² + 4x + 6x + 8, then group.'},
+ {n:4,q:'2x^2 − 5x − 3',a:pin('fac:(2x+1)(x-3)'),hint:'ac = −6. 1 and −6 add to −5. Split: 2x² + x − 6x − 3, then group.'},
+ {n:5,q:'6x^2 + 11x + 3',a:pin('fac:(3x+1)(2x+3)'),hint:'ac = 18. 2 and 9 add to 11. Split: 6x² + 2x + 9x + 3, then group.'},
+ {n:6,q:'2x^2 + 6x + 4 <span class="why">GCF first!</span>',a:pin('fac:2(x+1)(x+2)'),hint:'GCF first: 2(x² + 3x + 2). Then factor what is inside.'}])}`,[
+{s:"Lesson 7.9, continued. Factoring trinomials when a is bigger than 1. That's when there's a number in front of x squared. We use the a c method."},
+{b:1,s:"Here are the steps. One, write it in standard form, and take out a GCF if there is one. Two, find a times c. Three, find two numbers that multiply to a c, and add to b. Four, use those two numbers to split the middle term. Five, factor by grouping."},
+{b:2,s:"Let's factor 3 x squared, minus 7 x, minus 6. Here, a is 3, b is negative 7, and c is negative 6. There's no GCF."},
+{b:3,s:"Step 2. a times c is 3 times negative 6, which is negative 18."},
+{b:4,s:"Step 3. List the factor pairs of negative 18, and find the pair that adds to negative 7. 2 and negative 9 work."},
+{b:5,s:"Step 4. Split the middle term. Negative 7 x becomes plus 2 x, minus 9 x."},
+{b:6,s:"Step 5. Factor by grouping. x times 3 x plus 2, minus 3 times 3 x plus 2."},
+{b:7,s:"The answer is x minus 3, times 3 x plus 2."},
+{s:"Your turn. Try problems 1 through 6. Check each answer by multiplying it back."}]);
+
+SID='v79b';
+add('factor-solve','7.9','Factor & solve',`
+${rule('Equation (= 0)? Factor, then use <u>ZPP</u>.','','',1)}
+${watch(`<div class="pt b" data-b="2">${T('4x^2 − 25 = 0')} <span class="why">a = 4, b = 0, c = −25</span></div>
+${step(1,'a · c','4 · (−25) = −100',3)}${step(2,'× to −100 and + to 0','−10 and 10',4)}${step(3,'Split 0x','4x^2 − 10x + 10x − 25 = 0',5)}${step(4,'Grouping','2x(2x − 5) + 5(2x − 5) = 0',6)}${step(5,'Factored','(2x + 5)(2x − 5) = 0',7)}${step(6,'ZPP','2x + 5 = 0 and 2x − 5 = 0',8)}${res('x = −'+fr(5,2)+', '+fr(5,2),9)}
+<div class="note b" data-b="10"><b>Notice:</b> (2x + 5)(2x − 5) are <b>conjugates</b>! A minus between two perfect squares, like ${T('4x^2 − 25')}, always factors this way.</div>`)}
+${turn([
+ {n:1,q:'6x^2 − 23x + 10 = 0',a:pin('set:10/3,1/2'),hint:'ac = 60. −3 and −20 add to −23. You get (3x − 10)(2x − 1) = 0.'},
+ {n:2,q:'x^2 + 5x + 6 = 0',a:pin('set:-2,-3'),hint:'(x + 2)(x + 3) = 0.'},
+ {n:3,q:'x^2 − 49 = 0',a:pin('set:7,-7'),hint:'Conjugates: (x + 7)(x − 7) = 0.'},
+ {n:4,q:'3x^2 + 10x − 8 = 0',a:pin('set:2/3,-4'),hint:'ac = −24. 12 and −2 add to 10. You get (3x − 2)(x + 4) = 0.'}])}`,[
+{s:"Lesson 7.9, continued. Factor and solve."},
+{b:1,s:"When you have an equation set equal to zero, factor it first, then use the zero product property."},
+{b:2,s:"Let's solve 4 x squared minus 25 equals zero. There's no x term, so b is zero. a is 4, and c is negative 25."},
+{b:3,s:"Step 1. a times c is 4 times negative 25, which is negative 100."},
+{b:4,s:"Step 2. We need two numbers that multiply to negative 100 and add to zero. Negative 10 and 10."},
+{b:5,s:"Step 3. Split the zero x into minus 10 x, plus 10 x."},
+{b:6,s:"Step 4. Factor by grouping. 2 x times 2 x minus 5, plus 5 times 2 x minus 5."},
+{b:7,s:"Step 5. Pull out the matching parentheses. 2 x plus 5, times 2 x minus 5, equals zero."},
+{b:8,s:"Step 6. Use ZPP. Set each factor equal to zero."},
+{b:9,s:"So x equals negative 5 halves, or positive 5 halves."},
+{b:10,s:"Notice those factors are conjugates. Whenever you have a minus sign between two perfect squares, like 4 x squared minus 25, it factors this way."},
+{s:"Your turn. Try problems 1 through 4. Type fractions with a slash."}]);
+
+SID='sum';
+add('summary','★','Unit 7 summary',`
+<div class="two">
+ <div class="cmp exp b" data-b="1" style="text-align:left"><div class="ch1">Vocabulary</div><p>${T('5x^4 − 3x^2 + x − 7')}<br><b>Standard form:</b> biggest exponent first<br><b>Degree</b> = 4 · <b>Leading coef.</b> = 5<br><b>Name:</b> degree + # of terms (quadratic trinomial)</p></div>
+ <div class="cmp exp b" data-b="2" style="text-align:left"><div class="ch1">Add &amp; subtract</div><p><b>Add:</b> combine like terms<br><b>Subtract:</b> change <b>every</b> sign in the 2nd ( ), then add</p></div>
+ <div class="cmp exp b" data-b="3" style="text-align:left"><div class="ch1">Multiply</div><p>Every term × every term (use a box)<br>${T('(x + 3)^2 = (x + 3)(x + 3) = x^2 + 6x + 9')}<br>Conjugates: ${T('(x + 6)(x − 6) = x^2 − 36')}<br>P = 2L + 2W (m) · A = L · W (${T('m^2')})</p></div>
+ <div class="cmp exp b" data-b="4" style="text-align:left"><div class="ch1">Zero product property</div><p>a · b = 0 → a = 0 <b>or</b> b = 0<br>(x − 7)(x + 1) = 0 → <b>x = 7, −1</b><br>Must be factored and = 0 first.</p></div>
+</div>
+<div class="box watch b" data-b="5"><div class="tag">Which factoring tool?</div>
+ <div class="order" style="background:none;border:0;padding:0">
+  <div><span class="on">1</span><b>ALWAYS</b> check for a <b>GCF</b> first<br><span class="why">${T('6x^2 + 9x = 3x(2x + 3)')}</span></div>
+  <div><span class="on">2</span><b>4 terms?</b> Grouping<br><span class="why">${T('x^2(x + 1) + 1(x + 1)')}</span></div>
+  <div><span class="on">3</span><b>3 terms?</b> ac method<br><span class="why">× to ac, + to b, split, group</span></div></div>
+ <div class="note"><b>Check every answer:</b> multiply your factors back together. You should get what you started with.</div></div>`,[
+{s:"Here's a quick summary of Unit 7."},
+{b:1,s:"Vocabulary. Standard form means biggest exponent first. The degree is the biggest exponent, and the leading coefficient is the number in front of the first term. We name a polynomial by its degree and its number of terms."},
+{b:2,s:"To add, combine like terms. To subtract, change every sign in the second parentheses, then add."},
+{b:3,s:"To multiply, multiply every term by every term. A box helps. A squared binomial means write it out twice. Conjugates make the middle terms cancel."},
+{b:4,s:"The zero product property. If factors multiply to zero, set each factor equal to zero and solve."},
+{b:5,s:"To factor, always look for a GCF first. With 4 terms, use grouping. With 3 terms, use the a c method. And check every answer by multiplying it back."},
+{s:"That's Unit 7. Press Next to finish and send your score."}]);
+
+SID='done';
+add('finish','✓','Finish & send your score',`
+<p style="font-size:18px;margin-top:0">Nice work! Type your name, then copy your summary and send it to your teacher (email or Google Classroom).</p>
+<label style="display:block;font-weight:600;margin-bottom:4px" for="nm">Your name</label>
+<input id="nm" class="name" autocomplete="name">
+<table class="sum" id="sumT"></table>
+<div class="ctl"><button type="button" class="btn pri" id="copyB">Copy my summary</button><span class="fb" id="copyM" role="status"></span></div>
+<textarea class="copy" id="copyT" readonly aria-label="Summary text"></textarea>
+<p style="margin-top:18px"><button type="button" class="lnk" id="resetB">Start over (clear my answers)</button></p>`,[
+{s:"You made it to the end of Unit 7. Type your name, then press Copy my summary, and send it to your teacher."}]);
+
+/* ---------- state ---------- */
+const KEY='u7-polynomials-notes-v1';
+let st={p:{},v:{},seen:{},name:''};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.p)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- checking ---------- */
+/* ---------- polynomial checking (no eval) ---------- */
+const SUPS={'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9},VUL={'½':'(1/2)','⅓':'(1/3)','⅔':'(2/3)','¼':'(1/4)','¾':'(3/4)'};
+const clean=s=>String(s).replace(/[−–—]/g,'-').replace(/[×·•∙]/g,'*').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>SUPS[c]).join('')).replace(/[½⅓⅔¼¾]/g,c=>VUL[c]).replace(/\s+/g,'').replace(/\[/g,'(').replace(/\]/g,')').toLowerCase();
+const pAdd=(a,b,s=1)=>{const r={...a};for(const k in b)r[k]=(r[k]||0)+s*b[k];return r};
+const mono=k=>{const m={};(k.match(/[a-z]\d+/g)||[]).forEach(t=>m[t[0]]=(m[t[0]]||0)+ +t.slice(1));return m};
+const keyOf=m=>Object.keys(m).sort().filter(v=>m[v]).map(v=>v+m[v]).join('');
+function pMul(a,b){const r={};for(const i in a)for(const j in b){const m=mono(i),n=mono(j);for(const v in n)m[v]=(m[v]||0)+n[v];const k=keyOf(m);r[k]=(r[k]||0)+a[i]*b[j]}return r}
+const live=p=>Object.keys(p).filter(k=>Math.abs(p[k])>1e-12);
+function pEq(a,b){const ks=new Set([...Object.keys(a),...Object.keys(b)]);for(const k of ks){const x=a[k]||0,y=b[k]||0;if(Math.abs(x-y)>1e-9*Math.max(1,Math.abs(y)))return false}return true}
+function pParse(str){const s=clean(str);let i=0;
+  function expr(){let v=term();while(s[i]==='+'||s[i]==='-'){const o=s[i++];v=pAdd(v,term(),o==='+'?1:-1)}return v}
+  function term(){let v=fac();for(;;){const c=s[i];
+    if(c==='*'){i++;v=pMul(v,fac())}
+    else if(c==='/'){i++;const d=fac(),ks=live(d);if(ks.length!==1||ks[0]!=='')throw 0;const r={};for(const k in v)r[k]=v[k]/d[''];v=r}
+    else if(c&&/[a-z0-9.(]/.test(c))v=pMul(v,fac());else return v}}
+  function fac(){if(s[i]==='-'){i++;const v=fac(),r={};for(const k in v)r[k]=-v[k];return r}if(s[i]==='+'){i++;return fac()}
+    let b=base();if(s[i]==='^'){i++;const m=s.slice(i).match(/^\d+/);if(!m||+m[0]>20)throw 0;i+=m[0].length;let r={'':1};for(let k=0;k<+m[0];k++)r=pMul(r,b);b=r}return b}
+  function base(){const c=s[i];if(c==='('){i++;const v=expr();if(s[i]!==')')throw 0;i++;return v}
+    if(c&&/[a-z]/.test(c)){i++;return {[c+'1']:1}}
+    const m=s.slice(i).match(/^\d*\.?\d+/);if(m){i+=m[0].length;return {'':+m[0]}}throw 0}
+  if(!s)throw 0;const v=expr();if(i<s.length)throw 0;return v}
+const READ="I couldn't read that. Type exponents with ^, like x^2 - 3x + 5.";
+function chkStd(g,e){let P;try{P=pParse(g)}catch(x){return READ}
+  if(!pEq(P,pParse(e)))return false;const s=clean(g);
+  if(/[(\[]/.test(g))return "That's equal, but multiply it all the way out (no parentheses).";
+  const terms=s.split(/(?<=[^\^*/])(?=[+-])/).filter(Boolean),seen=new Set(),degs=[];
+  for(const t of terms){const ks=live(pParse(t));if(!ks.length)continue;if(ks.length>1||seen.has(ks[0]))return 'Combine like terms.';seen.add(ks[0]);degs.push(Object.values(mono(ks[0])).reduce((a,b)=>a+b,0))}
+  for(let j=1;j<degs.length;j++)if(degs[j]>degs[j-1])return 'Right terms! Now put them in standard form: biggest exponent first.';
+  return true}
+function facParts(s){let depth=0,loose='',cur='';const gs=[];
+  for(let j=0;j<s.length;j++){const c=s[j];
+    if(c==='('){if(depth++===0){cur='';continue}}
+    else if(c===')'){if(--depth===0){const p=pParse(cur);let n=1;const m=s.slice(j+1).match(/^\^(\d+)/);if(m){n=+m[1];j+=m[0].length}for(let k=0;k<n;k++)gs.push(p);continue}}
+    if(depth>0)cur+=c;else loose+=c}
+  if(/[+-]/.test(loose.replace(/^[-+]/,'')))return null;
+  let m=loose.replace(/\*/g,'');if(m===''||m==='+')m='1';if(m==='-')m='-1';
+  let M=pParse(m);const G=[];for(const g of gs){if(live(g).length<=1)M=pMul(M,g);else G.push(g)}return {M,G}}
+function chkFac(g,e){let P;try{P=pParse(g)}catch(x){return READ}
+  if(!pEq(P,pParse(e)))return false;const f=facParts(clean(g)),t=facParts(clean(e));
+  if(!f||!f.G.length&&t.G.length)return 'That multiplies out right, but it isn\'t factored. It should be things multiplied together, like 2x(x + 3).';
+  const left=[...t.G];let ok=pEq(f.M,t.M)&&f.G.length===t.G.length;
+  if(ok)for(const g of f.G){const k=left.findIndex(h=>pEq(g,h));if(k<0){ok=false;break}left.splice(k,1)}
+  if(ok)return true;
+  if(f.G.length<t.G.length)return 'That multiplies out right, but you can factor it more.';
+  return 'That multiplies out right, but check your GCF: take out the biggest factor every term shares.'}
+function chkSet(g,e){const vals=t=>clean(String(t).replace(/\b(and|or)\b/gi,',').replace(/(\d)\s+(?=[-+−]?\d)/g,'$1,')).replace(/[a-z]+=/g,'').split(/[,;]/).filter(Boolean).map(x=>{const p=pParse(x);if(live(p).some(k=>k!==''))throw 0;return p['']||0});
+  let G;try{G=vals(g)}catch(x){return 'Type just the numbers with commas, like 3, -2. Fractions use /, like -7/2.'}
+  const E=vals(e),near=(a,b)=>Math.abs(a-b)<1e-9,uniq=a=>a.filter((x,i)=>a.findIndex(y=>near(x,y))===i),gu=uniq(G),eu=uniq(E);
+  const hit=gu.filter(x=>eu.some(y=>near(x,y))).length;
+  if(hit===eu.length&&gu.length===eu.length)return true;
+  if(hit===gu.length&&gu.length<eu.length)return `So far so good! There should be ${eu.length} answers (one for each factor).`;
+  return false}
+const norm=v=>String(v).replace(/[−–—]/g,'-').replace(/[\s,$]/g,'').toLowerCase();
+const isNum=v=>/^-?\d*\.?\d+$/.test(v);
+function right(el){el._why='';const g=el.value.trim();if(!g)return false;const a=el.dataset.a,m=a.match(/^(std|fac|set):(.*)$/);
+  if(m){let r;try{r={std:chkStd,fac:chkFac,set:chkSet}[m[1]](g,m[2])}catch(x){r=false}
+    if(r===false&&m[1]!=='set'&&/[a-z]\d/i.test(g))r='Type exponents with ^ : x^2, not x2.';if(typeof r==='string'){el._why=r;return false}return !!r}
+  return a.split('|').some(x=>{const G=norm(g),A=norm(x);if(G===A||(isNum(G)&&isNum(A)&&Math.abs(+G-+A)<1e-9))return true;
+    try{const p=pParse(g),q=pParse(x);return live(p).every(k=>k==='')&&live(q).every(k=>k==='')&&pEq(p,q)}catch(e){return false}})}
+const pvUpd=i=>{const v=i.parentElement.querySelector('.pv');if(v)v.innerHTML=i.value.trim()?esc(i.value).replace(/\^(\d+)/g,'<sup>$1</sup>').replace(/\*/g,'·').replace(/-/g,'−'):''};
+function solved(pr,how){const id=pr.dataset.id,p=st.p[id]||(st.p[id]={t:0});
+  if(!p.done){p.done=how;p.first=p.t===0&&how==='ok'}
+  pr.classList.add('ok');pr.querySelector('.show').hidden=true;
+  pr.querySelectorAll('.keyonly').forEach(k=>k.classList.add('on'));save();score()}
+function check(pr){
+  const ins=[...pr.querySelectorAll('.in')],groups=[...pr.querySelectorAll('.chs')];
+  const id=pr.dataset.id,p=st.p[id]||(st.p[id]={t:0});
+  let all=true,blank=false;
+  ins.forEach(i=>{const r=right(i);if(!i.value.trim())blank=true;i.classList.toggle('good',r);i.classList.toggle('wrong',!r&&!!i.value.trim());if(!r)all=false});
+  groups.forEach(g=>{const s=g.querySelector('.ch.sel');if(!s){all=false;blank=true;return}const r=s.dataset.v===g.dataset.ok;s.classList.toggle('good',r);s.classList.toggle('wrong',!r);if(!r)all=false});
+  const fb=pr.querySelector('.fb');
+  if(all){fb.className='fb good';fb.textContent=p.done==='shown'?'✓ That matches.':['✓ Correct!','✓ Nice work!','✓ You got it!'][Math.floor(Math.random()*3)];solved(pr,'ok');return}
+  if(blank&&!ins.some(i=>i.value.trim())&&!groups.some(g=>g.querySelector('.sel'))){fb.className='fb bad';fb.textContent='Fill in your answer first.';return}
+  p.t++;save();
+  const why=ins.map(i=>i._why).filter(Boolean)[0];fb.className='fb bad';fb.textContent=why&&!blank?why+' Hint: '+pr.dataset.hint:(blank?'Some parts are still empty. ':'Not quite. ')+'Hint: '+pr.dataset.hint;
+  pr.classList.remove('shake');void pr.offsetWidth;pr.classList.add('shake');
+  if(p.t>=2)pr.querySelector('.show').hidden=false;
+}
+function showAns(pr){
+  pr.querySelectorAll('.in').forEach(i=>{i.value=i.dataset.show||i.dataset.a.split('|')[0];pvUpd(i);i.classList.add('good');i.classList.remove('wrong');st.v[pr.dataset.id+'#'+i.dataset.k]=i.value});
+  pr.querySelectorAll('.chs').forEach(g=>{g.querySelectorAll('.ch').forEach(c=>{c.classList.toggle('sel',c.dataset.v===g.dataset.ok);c.classList.toggle('good',c.dataset.v===g.dataset.ok);c.classList.remove('wrong')})});
+  const fb=pr.querySelector('.fb');fb.className='fb';fb.textContent='Here is the answer. Read the hint and see why: '+pr.dataset.hint;
+  solved(pr,'shown')}
+
+/* ---------- score ---------- */
+const allIds=[];
+function score(){const done=allIds.filter(id=>st.p[id]&&st.p[id].done).length;
+  document.getElementById('score').textContent=`Solved ${done} / ${allIds.length}`;renderNav()}
+
+/* ---------- narration ---------- */
+// Recorded narration lives in audio/<slide>-<n>.mp3; the browser voice is only a fallback.
+let idx=0,bi=0,playing=false,run=0,voice=null,audio=null,useTTS=false;
+const synth='speechSynthesis' in window?window.speechSynthesis:null;
+function pickVoice(){if(!synth)return;const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang));
+  const pref=[/Natural/,/Google US English/,/Samantha/,/Aria/,/Jenny/,/en-US/];
+  for(const p of pref){const v=vs.find(v=>p.test(v.name)||p.test(v.lang));if(v){voice=v;return}}voice=vs[0]||null}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+const cap=document.getElementById('cap'),playB=document.getElementById('playB'),barI=document.getElementById('barI');
+function reveal(n){document.querySelectorAll('#main .b').forEach(e=>{if(+e.dataset.b<=n)e.classList.remove('pend')});
+  const s=S[idx];st.seen[s.id]=Math.max(st.seen[s.id]||0,n);save()}
+/* follow-along: light up the step being read, and the word being said */
+let hlEls=[],raf=0,words=[],wordAt=[];
+function clearHL(){hlEls.forEach(e=>e.classList.remove('hl'));hlEls=[];cancelAnimationFrame(raf)}
+function targetFor(s,i){const b=s.beats[i];
+  if(b.b)return [...document.querySelectorAll(`#main .b[data-b="${b.b}"]`)];
+  let last=0;for(let j=0;j<i;j++)if(s.beats[j].b)last=s.beats[j].b;
+  if(/notes packet/i.test(b.s)){const k=document.querySelector('#main .packet');if(k)return [k]}
+  if(/your turn|try problem|try it|now you/i.test(b.s)){const ref=last&&document.querySelector(`#main .b[data-b="${last}"]`);
+    const turns=[...document.querySelectorAll('#main .box.turn')];
+    const t=turns.find(t=>!ref||ref.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)||turns[turns.length-1];if(t)return [t]}
+  if(last)return [...document.querySelectorAll(`#main .b[data-b="${last}"]`)];
+  if(i===0){const h=document.querySelector('#main .sh');return h?[h]:[]}
+  return []}
+function setCap(text){cap.innerHTML='';const line=document.createElement('span');cap.append(line);words=[];wordAt=[];let pos=0,tot=0;const w=[];
+  text.split(/(\s+)/).forEach(tok=>{if(!tok)return;if(/^\s+$/.test(tok)){line.append(tok);pos+=tok.length;return}
+    const sp=document.createElement('span');sp.className='w';sp.textContent=tok;line.append(sp);
+    // time weight: letters, plus a pause after punctuation
+    const wt=tok.replace(/[^\w]/g,'').length+2+(/[.!?]$/.test(tok)?5:/[,;:]$/.test(tok)?2:0);
+    words.push({el:sp,start:pos});w.push(wt);tot+=wt;pos+=tok.length});
+  let acc=0;w.forEach(x=>{wordAt.push(acc/tot);acc+=x})}
+function markWord(k){words.forEach((w,i)=>{w.el.classList.toggle('said',i<k);w.el.classList.toggle('now',i===k)})}
+function markChar(c){let k=0;for(let i=0;i<words.length;i++)if(words[i].start<=c)k=i;markWord(k)}
+function followAudio(a){cancelAnimationFrame(raf);const tick=()=>{if(a!==audio)return;
+  if(a.duration&&isFinite(a.duration)){const lead=.08,f=Math.min(1,Math.max(0,(a.currentTime/a.duration-lead)/(1-2*lead)));
+    let k=0;for(let i=0;i<wordAt.length;i++)if(wordAt[i]<=f)k=i;markWord(k)}
+  if(!a.paused&&!a.ended)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+function setBar(){const s=S[idx];barI.style.width=(Math.min(bi,s.beats.length)/s.beats.length*100)+'%'}
+function maxB(){return Math.max(0,...[...document.querySelectorAll('#main .b')].map(e=>+e.dataset.b))}
+function showBeat(){const s=S[idx],b=s.beats[bi];if(!b)return;
+  let need=0;for(let i=0;i<=bi;i++)if(s.beats[i].b)need=Math.max(need,s.beats[i].b);reveal(need);
+  setCap(b.s);setBar();
+  clearHL();hlEls=targetFor(s,bi);hlEls.forEach(e=>e.classList.add('hl'));
+  // only follow along if the step is off screen and the student isn't typing
+  const el=hlEls[0];
+  if(el&&!document.activeElement?.closest('input,textarea,select')){const r=el.getBoundingClientRect(),bottom=innerHeight-160;
+    if(r.top<0||r.bottom>bottom)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+const rate=()=>+document.getElementById('spd').value;
+/* practice: after a Your Turn line, stop and give students time to work */
+const PRACTICE_SAY="The video is paused so you can practice. Work each problem in your notes packet first. Then type your answers into the computer and press Check to see if you're right. When you're finished, press Keep going.";
+let practiceOn=false;
+function isPractice(s,i){return /your turn|try problem|try it|now you/i.test(s.beats[i].s)&&!!document.querySelector('#main .box.turn')}
+function clearPractice(){practiceOn=false;document.querySelectorAll('#main .ppause').forEach(e=>e.remove())}
+function practicePause(my){practiceOn=true;
+  const box=hlEls.map(e=>e.closest('.box.turn')||e).find(e=>e.matches('.box.turn'))||document.querySelector('#main .box.turn');
+  document.querySelectorAll('#main .ppause').forEach(e=>e.remove());
+  const d=document.createElement('div');d.className='ppause';d.setAttribute('role','status');
+  d.innerHTML=`<span class="pi" aria-hidden="true">⏸</span><div><b>Practice time. The video is paused.</b><ol><li>Work each problem in your <b>notes packet</b>.</li><li>Type your answers here and press <b>Check</b> to see if you're right.</li></ol></div><button type="button" class="btn pri">Keep going ▶</button>`;
+  d.querySelector('button').onclick=keepGoing;
+  const tag=box&&box.querySelector(':scope>.tag');if(tag)tag.after(d);else if(box)box.prepend(d);
+  if(box&&!document.activeElement?.closest('input,textarea,select'))box.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  setCap(PRACTICE_SAY);
+  playClip(my,'audio/practice.mp3',PRACTICE_SAY,()=>{if(my!==run)return;playing=false;run++;setPlay();
+    cap.textContent='⏸ Paused for practice. Work the problems in your packet, type your answers, and press Check. Then press Keep going.'})}
+function keepGoing(){clearPractice();if(bi>=S[idx].beats.length){if(idx<S.length-1){go(idx+1);play()}}else play()}
+// pause between sentences: longer after a new step appears, so students can look and write it down
+const PAUSE=1100,STEP_PAUSE=2200;
+function next(my){if(my!==run||!playing)return;if(isPractice(S[idx],bi)){bi++;setBar();return practicePause(my)}const shown=S[idx].beats[bi]?.b;bi++;
+  setTimeout(()=>{if(my===run&&playing)speak()},(shown?STEP_PAUSE:PAUSE)/rate())}
+function speakTTS(my,text,done=()=>next(my)){if(!synth){playing=false;setPlay();cap.textContent='Sound is not available here. Use ⏭ to step through and read along.';return}
+  const u=new SpeechSynthesisUtterance(text);u.rate=rate()*.95;if(voice)u.voice=voice;u.lang='en-US';
+  u.onboundary=e=>{if(my===run&&e.name!=='sentence')markChar(e.charIndex)};u.onend=()=>{markWord(words.length);done()};u.onerror=()=>{if(my===run){playing=false;setPlay()}};synth.speak(u)}
+function speak(){const s=S[idx];if(bi>=s.beats.length){stop();clearHL();bi=s.beats.length;setBar();reveal(maxB());cap.textContent='Done. Try Your Turn, or press Next.';return}
+  showBeat();
+  const my=++run;playClip(my,`audio/${s.id}-${bi}.mp3`,s.beats[bi].s,()=>next(my))}
+function playClip(my,url,text,done){
+  if(useTTS)return speakTTS(my,text,done);
+  const a=audio=new Audio(url);a.playbackRate=rate();
+  a.onplaying=()=>followAudio(a);
+  a.onended=()=>{markWord(words.length);done()};
+  a.onerror=()=>{if(my!==run)return;useTTS=true;speakTTS(my,text,done)};
+  a.play().catch(()=>{if(my===run&&playing&&a.error){useTTS=true;speakTTS(my,text,done)}})}
+function setPlay(){playB.textContent=playing?'❚❚':'▶';playB.setAttribute('aria-label',playing?'Pause narration':'Play narration')}
+function play(){if(bi>=S[idx].beats.length)bi=0;playing=true;setPlay();if(synth)synth.cancel();speak()}
+function stop(){playing=false;run++;cancelAnimationFrame(raf);if(audio){audio.onended=audio.onerror=audio.onplaying=null;audio.pause();audio=null}if(synth)synth.cancel();setPlay()}
+playB.onclick=()=>playing?stop():practiceOn?keepGoing():play();
+document.getElementById('nextB').onclick=()=>{const was=playing;stop();clearPractice();bi=Math.min(bi+(cap.dataset.started?1:0),S[idx].beats.length);cap.dataset.started=1;if(was){play()}else if(bi<S[idx].beats.length)showBeat();else speak()};
+document.getElementById('prevB').onclick=()=>{const was=playing;stop();clearPractice();bi=Math.max(0,bi-1);cap.dataset.started=1;if(was)play();else showBeat()};
+document.getElementById('allB').onclick=()=>{stop();clearHL();clearPractice();reveal(maxB());bi=S[idx].beats.length;setBar();cap.textContent='All steps shown. Press ▶ to hear it from the start.'};
+document.getElementById('spd').onchange=()=>{if(audio)audio.playbackRate=rate();else if(playing&&!practiceOn){stop();play()}};
+
+/* ---------- render ---------- */
+const main=document.getElementById('main'),nav=document.getElementById('nav');
+S.forEach(s=>{const tmp=document.createElement('div');tmp.innerHTML=s.html;tmp.querySelectorAll('.prob').forEach(p=>allIds.push(p.dataset.id));s.ids=[...tmp.querySelectorAll('.prob')].map(p=>p.dataset.id)});
+function renderNav(){nav.innerHTML=S.map((s,i)=>{const done=s.ids.length&&s.ids.every(id=>st.p[id]&&st.p[id].done);
+  return `<button type="button" data-i="${i}" aria-current="${i===idx}">${NAV[s.id]}${done?'<span class="dot" aria-label="done"></span>':''}</button>`}).join('');
+  const cur=nav.querySelector('[aria-current=true]');if(cur){const l=cur.offsetLeft-nav.offsetLeft;if(l<nav.scrollLeft||l+cur.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=l-16}}
+nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+function go(i,push=true){stop();clearHL();practiceOn=false;idx=Math.max(0,Math.min(S.length-1,i));bi=0;delete cap.dataset.started;const s=S[idx];
+  main.innerHTML=`<div class="slide"><div class="sh"><span class="code">${s.code}</span><h2>${s.title}</h2></div>${s.html}
+   <div class="pager"><button type="button" class="btn" id="pv" ${idx?'':'disabled'}>← Back</button><button type="button" class="btn pri" id="nx" ${idx<S.length-1?'':'disabled'}>Next →</button></div></div>`;
+  const seen=st.seen[s.id]||0;main.querySelectorAll('.b').forEach(e=>{if(+e.dataset.b>seen)e.classList.add('pend')});
+  // restore answers
+  main.querySelectorAll('.prob').forEach(pr=>{const id=pr.dataset.id;pr.querySelectorAll('.in').forEach((inEl,k)=>{inEl.dataset.k=k;const v=st.v[id+'#'+k];if(v!=null)inEl.value=v;pvUpd(inEl)});
+    pr.querySelectorAll('.chs').forEach((g,k)=>{const v=st.v[id+'@'+k];if(v!=null)g.querySelectorAll('.ch').forEach(c=>c.classList.toggle('sel',c.dataset.v===v))});
+    const p=st.p[id];if(p&&p.done){pr.classList.add('ok');pr.querySelectorAll('.in').forEach(i=>i.classList.add('good'));pr.querySelectorAll('.ch.sel').forEach(c=>c.classList.add('good'));pr.querySelectorAll('.keyonly').forEach(k=>k.classList.add('on'));const fb=pr.querySelector('.fb');fb.className='fb good';fb.textContent=p.done==='shown'?'Answer shown':'✓ Correct!'}
+    else if(p&&p.t>=2)pr.querySelector('.show').hidden=false});
+  document.getElementById('pv').onclick=()=>go(idx-1);document.getElementById('nx').onclick=()=>go(idx+1);
+  cap.textContent=s.beats.length?'Press ▶ to hear this page read to you.':'';setBar();
+  if(s.id==='finish')finish();
+  if(typeof wbDraw==='function'&&document.getElementById('wbP').classList.contains('open'))wbDraw();
+  if(push){try{history.replaceState(null,'','#'+s.id)}catch(e){}}
+  window.scrollTo(0,0);renderNav()}
+
+main.addEventListener('click',e=>{
+  const mb=e.target.closest('.moreB');if(mb){const l=mb.nextElementSibling,open=l.hidden;l.hidden=!open;mb.setAttribute('aria-expanded',open);
+    mb.textContent=open?'➖ Hide extra examples':`➕ Need more examples? Show ${l.querySelectorAll('.mex').length} more`;if(open&&playing)stop();return}
+  const nx=e.target.closest('.nxs,.alls');if(nx){const ex=nx.closest('.mex'),hid=[...ex.querySelectorAll('.mstep[hidden]')];
+    (nx.classList.contains('alls')?hid:hid.slice(0,1)).forEach(h=>h.hidden=false);
+    if(ex.querySelectorAll('.mstep[hidden]').length===0)ex.querySelector('.ctl').hidden=true;return}
+  const pr=e.target.closest('.prob');if(!pr)return;
+  if(e.target.closest('.chk'))return check(pr);
+  if(e.target.closest('.show'))return showAns(pr);
+  const c=e.target.closest('.ch');if(c){const g=c.closest('.chs');g.querySelectorAll('.ch').forEach(x=>x.classList.remove('sel','good','wrong'));c.classList.add('sel');
+    const k=[...pr.querySelectorAll('.chs')].indexOf(g);st.v[pr.dataset.id+'@'+k]=c.dataset.v;save();
+    if(!pr.querySelector('.in')&&[...pr.querySelectorAll('.chs')].every(g=>g.querySelector('.sel')))check(pr)}});
+main.addEventListener('input',e=>{const i=e.target.closest('.in');if(!i)return;const pr=i.closest('.prob');i.classList.remove('good','wrong');pvUpd(i);st.v[pr.dataset.id+'#'+i.dataset.k]=i.value;save()});
+main.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.in')){const pr=e.target.closest('.prob');check(pr)}});
+
+/* ---------- finish page ---------- */
+function summaryText(){const lines=[`Unit 7 Polynomials: narrated notes`,`Name: ${st.name||'(no name)'}`];let tot=0,tf=0,ts=0;
+  S.forEach(s=>{if(!s.ids.length)return;const d=s.ids.filter(id=>st.p[id]&&st.p[id].done==='ok').length,f=s.ids.filter(id=>st.p[id]&&st.p[id].first).length,sh=s.ids.filter(id=>st.p[id]&&st.p[id].done==='shown').length;
+    tot+=d;tf+=f;ts+=sh;lines.push(`${s.code} ${s.title}: ${d}/${s.ids.length} solved (${f} first try${sh?`, ${sh} answer shown`:''})`)});
+  lines.splice(2,0,`Total: ${tot}/${allIds.length} solved, ${tf} on the first try, ${ts} answers shown`);return lines.join('\n')}
+function finish(){const nm=document.getElementById('nm');nm.value=st.name||'';
+  const draw=()=>{const t=document.getElementById('sumT');
+    t.innerHTML='<tr><th>Lesson</th><th>Solved</th><th>First try</th></tr>'+S.filter(s=>s.ids.length).map(s=>{const d=s.ids.filter(id=>st.p[id]&&st.p[id].done==='ok').length,f=s.ids.filter(id=>st.p[id]&&st.p[id].first).length;
+      return `<tr><td>${s.code} ${s.title}</td><td>${d} / ${s.ids.length}</td><td>${f}</td></tr>`}).join('');
+    document.getElementById('copyT').value=summaryText()};
+  draw();nm.oninput=()=>{st.name=nm.value;save();draw()};
+  document.getElementById('copyB').onclick=()=>{const txt=summaryText(),m=document.getElementById('copyM');
+    const fall=()=>{const ta=document.getElementById('copyT');ta.focus();ta.select();m.className='fb';m.textContent='Select the text below and copy it.'};
+    try{navigator.clipboard.writeText(txt).then(()=>{m.className='fb good';m.textContent='✓ Copied! Paste it into an email or Google Classroom.'},fall)}catch(e){fall()}};
+  let arm=false;document.getElementById('resetB').onclick=e=>{if(!arm){arm=true;e.target.textContent='Tap again to erase all answers';return}
+    st={p:{},v:{},seen:{},name:''};save();score();go(0)}}
+
+
+/* ---------- tools: whiteboard + calculator ---------- */
+const dock=document.getElementById('dock'),wbB=document.getElementById('wbB'),calcB=document.getElementById('calcB');
+const panels={wb:[document.getElementById('wbP'),wbB],calc:[document.getElementById('calcP'),calcB]};
+function setPbh(){document.documentElement.style.setProperty('--pbh',document.querySelector('.player').offsetHeight+'px')}
+new ResizeObserver(setPbh).observe(document.querySelector('.player'));
+function toggle(k,on){const [p,b]=panels[k];on=on??!p.classList.contains('open');p.classList.toggle('open',on);b.setAttribute('aria-pressed',on);
+  document.body.classList.toggle('docked',Object.values(panels).some(([q])=>q.classList.contains('open')));
+  if(k==='wb'&&on)requestAnimationFrame(wbSize);if(k==='calc'&&on)document.getElementById('cdisp').focus({preventScroll:true})}
+wbB.onclick=()=>toggle('wb');calcB.onclick=()=>toggle('calc');
+dock.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)toggle(c.dataset.close,false)});
+
+// whiteboard: strokes kept per lesson page while the page is open
+const wb=document.getElementById('wb'),wctx=wb.getContext('2d'),wbWrap=document.getElementById('wbWrap');
+const boards={};let col='#1d1d1f',erasing=false,cur=null;
+const strokes=()=>boards[S[idx].id]||(boards[S[idx].id]=[]);
+function wbSize(){const r=wbWrap.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;wb.width=r.width*d;wb.height=r.height*d;wctx.setTransform(d,0,0,d,0,0);wbDraw()}
+new ResizeObserver(wbSize).observe(wbWrap);
+function line(s){if(!s.p.length)return;wctx.globalCompositeOperation=s.e?'destination-out':'source-over';wctx.strokeStyle=s.c;wctx.lineWidth=s.e?22:3;wctx.lineCap=wctx.lineJoin='round';
+  wctx.beginPath();wctx.moveTo(s.p[0][0],s.p[0][1]);for(const [x,y] of s.p)wctx.lineTo(x,y);if(s.p.length===1)wctx.lineTo(s.p[0][0]+.1,s.p[0][1]);wctx.stroke()}
+function wbDraw(){wctx.clearRect(0,0,wb.width,wb.height);strokes().forEach(line);wctx.globalCompositeOperation='source-over'}
+const pt=e=>{const r=wb.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+wb.addEventListener('pointerdown',e=>{wb.setPointerCapture(e.pointerId);cur={c:col,e:erasing,p:[pt(e)]};strokes().push(cur);line(cur)});
+wb.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(pt(e));const n=cur.p.length;line({...cur,p:cur.p.slice(n-2)})});
+const endStroke=()=>{cur=null;wctx.globalCompositeOperation='source-over'};
+wb.addEventListener('pointerup',endStroke);wb.addEventListener('pointercancel',endStroke);
+document.getElementById('wbP').addEventListener('click',e=>{const sw=e.target.closest('[data-col]'),er=e.target.closest('[data-tool]');
+  if(sw||er){document.querySelectorAll('#wbP [data-col],#wbP [data-tool]').forEach(b=>b.classList.remove('on'));(sw||er).classList.add('on');erasing=!!er;if(sw)col=sw.dataset.col}});
+document.getElementById('wbUndo').onclick=()=>{strokes().pop();wbDraw()};
+let clearArm=0;document.getElementById('wbClear').onclick=e=>{if(Date.now()-clearArm>2500){clearArm=Date.now();e.target.textContent='Sure?';setTimeout(()=>e.target.textContent='Clear',2500);return}
+  boards[S[idx].id]=[];wbDraw();e.target.textContent='Clear';clearArm=0};
+document.getElementById('wbGrid').onclick=e=>{const on=wbWrap.classList.toggle('grid');e.target.setAttribute('aria-pressed',on);e.target.classList.toggle('on',on)};
+
+// calculator: own parser (no eval); supports + − × ÷ ^ √ ( ) and 500(1.04)^10 style
+const KEYS=[['C','clr','fn'],['(','(',''],[')',')',''],['⌫','bk','fn'],['x²','^2','fn'],['xʸ','^','op'],['√','√(','op'],['÷','÷','op'],
+ ['7','7'],['8','8'],['9','9'],['×','×','op'],['4','4'],['5','5'],['6','6'],['−','−','op'],['1','1'],['2','2'],['3','3'],['+','+','op'],['0','0'],['.','.'],['(−)','-','fn'],['=','=','eq']];
+const ck=document.getElementById('ckeys'),cexp=document.getElementById('cexp'),cres=document.getElementById('cres');
+ck.innerHTML=KEYS.map(([t,v,c])=>`<button type="button" class="${c||''}" data-v="${v}" aria-label="${{'⌫':'Backspace','√':'Square root','xʸ':'Power','x²':'Squared','(−)':'Negative'}[t]||t}">${t}</button>`).join('');
+let ex='',done=false,last=null;
+function calcEval(str){const t=str.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').match(/\d*\.?\d+|[-+*/^()√]/g)||[];let i=0;
+  const peek=()=>t[i],take=()=>t[i++];
+  function expr(){let v=term();while(peek()==='+'||peek()==='-'){const o=take(),w=term();v=o==='+'?v+w:v-w}return v}
+  function term(){let v=unary();for(;;){const p=peek();if(p==='*'||p==='/'){take();const w=unary();v=p==='*'?v*w:v/w}
+    else if(p==='('||p==='√'||(p&&/\d|\./.test(p[0])))v*=unary();else return v}}
+  function unary(){if(peek()==='-'){take();return -unary()}if(peek()==='+'){take();return unary()}return power()}
+  function power(){const b=prim();if(peek()==='^'){take();return b**unary()}return b}
+  function prim(){const p=take();if(p===undefined)throw 0;if(p==='('){const v=expr();if(peek()===')')take();return v}
+    if(p==='√'){const v=prim();return Math.sqrt(v)}if(/\d|\./.test(p[0]))return parseFloat(p);throw 0}
+  const v=expr();if(i<t.length)throw 0;return v}
+const fmt=v=>{if(!isFinite(v))return 'Error';const s=Math.abs(v)>=1e12||(Math.abs(v)<1e-7&&v)?v.toExponential(6):String(+v.toPrecision(12));return s.replace('-','−')};
+function cshow(){cexp.textContent=ex;if(!done){try{cres.textContent=ex?fmt(calcEval(ex)):'0'}catch(e){}}}
+function cpress(v){
+  if(v==='clr'){ex='';done=false;cres.textContent='0';return cshow()}
+  if(v==='bk'){if(done){done=false}ex=ex.slice(0,-1);return cshow()}
+  if(v==='='){if(!ex)return;try{last=calcEval(ex);cres.textContent=fmt(last);cexp.textContent=ex+' =';done=true}catch(e){cres.textContent='Check your typing';done=true}return}
+  if(done){done=false;ex=/^[+×÷^−]|^\^2$/.test(v)&&last!=null&&isFinite(last)?fmt(last).replace('−','-'):''}
+  ex+=v;cshow()}
+ck.onclick=e=>{const b=e.target.closest('button');if(b)cpress(b.dataset.v)};
+document.getElementById('calcP').addEventListener('keydown',e=>{if(e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;
+  const m={'*':'×','/':'÷','-':'−','Enter':'=','=':'=','Backspace':'bk','Escape':'clr','Delete':'clr'};const k=m[e.key]??e.key;
+  if(/^[\d.()+^]$/.test(k)||['×','÷','−','=','bk','clr'].includes(k)){e.preventDefault();cpress(k)}});
+window.NARRATION=S.map(s=>({id:s.id,beats:s.beats.map(b=>b.s)}));
+const start=S.findIndex(s=>'#'+s.id===location.hash);
+score();go(start<0?0:start,false);
+addEventListener('hashchange',()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);if(i>=0&&i!==idx)go(i,false)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
+}
+</script>
+</body>
+</html>
