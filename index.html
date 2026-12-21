@@ -409,13 +409,13 @@ add('vocab','7.1','Polynomial in standard form',`
  <tr class="b" data-b="2"><td>Like terms</td><td>Same variable <b>and</b> same exponent</td><td>${T('6x^4 &amp; 3x^4')} ✓ &nbsp; ${T('6x^2 &amp; 3x')} ✗</td></tr>
  <tr class="b" data-b="3"><td>Standard form</td><td><b>Biggest exponent first</b>, then go down</td><td>${T('5x^4 − 3x^2 + x − 7')}</td></tr>
  <tr class="b" data-b="4"><td>Degree</td><td>The <b>biggest exponent</b></td><td>degree = <b class="hlb">4</b></td></tr>
- <tr class="b" data-b="5"><td>Leading coef.</td><td>Number in front of the <b>first</b> term</td><td>leading coef. = <b class="hlb">5</b></td></tr>
+ <tr class="b" data-b="5"><td>Leading coef.</td><td>Number in front of the <b>first term when in standard form</b></td><td>leading coef. = <b class="hlb">5</b></td></tr>
  <tr class="b" data-b="6"><td>Constant</td><td>Just a number, no variable</td><td>constant = <b class="hlb">−7</b></td></tr>
 </table>
 ${watch(`<div class="pt b" data-b="7">${T('5 + 2x − 3x^2 − 7x^3')} <span class="why">Is it in standard form?</span></div>
 ${step(1,'Biggest exponent first?','No. The 5 has no x, so it goes <b>last</b>',8)}${step(2,'Re-order. The sign stays with its term!','−7x^3 − 3x^2 + 2x + 5',9)}${step(3,'Leading coefficient &amp; degree','leading coef. = −7, degree = 3',10)}${res('−7x^3 − 3x^2 + 2x + 5',11)}`)}
 ${turn([
- {n:1,wide:true,q:'7x^3 − 3x^2 + '+fr(1,2)+'x + 5',hint:'The exponents go 3, 2, 1, 0: already biggest first. The leading coefficient is the number in front of the first term.',
+ {n:1,wide:true,q:'7x^3 − 3x^2 + '+fr(1,2)+'x + 5',hint:'The exponents go 3, 2, 1, 0: already biggest first. The leading coefficient is the number in front of the first term in standard form.',
   a:lns(lab('Standard form?',chs(['Yes','No'],'Yes')),lab('Leading coef.',pin('7',4)),lab('Degree',pin('3',4)))},
  {n:2,wide:true,q:'a^3 − 4a^7 + 9 − '+fr(2,3)+'a^12',hint:'Biggest exponent is 12, so −⅔a^12 goes first. Type it as -2/3a^12 - 4a^7 + a^3 + 9. Keep each sign with its term.',
   a:lns(lab('Standard form?',chs(['Yes','No'],'No')),lab('Standard form',pin('std:-2/3a^12-4a^7+a^3+9',16)),lab('Leading coef.',pin('-2/3',4)),lab('Degree',pin('12',4)))}])}`,[
@@ -424,7 +424,7 @@ ${turn([
 {b:2,s:"Like terms have the same variable and the same exponent. 6 x to the 4th and 3 x to the 4th are like terms. 6 x squared and 3 x are not."},
 {b:3,s:"Standard form means the biggest exponent goes first, then they go down."},
 {b:4,s:"The degree is the biggest exponent. Here it's 4."},
-{b:5,s:"The leading coefficient is the number in front of the first term. Here it's 5."},
+{b:5,s:"The leading coefficient is the number in front of the first term, when the polynomial is in standard form. Here it's 5."},
 {b:6,s:"A constant is just a number with no variable. Here it's negative 7."},
 {b:7,s:"Let's look at one. 5, plus 2 x, minus 3 x squared, minus 7 x cubed. Is it in standard form?"},
 {b:8,s:"Step 1. No. The 5 has no x at all, so it should go last, not first."},
@@ -563,7 +563,7 @@ ${turn([
 {b:12,s:"The answer is just x squared minus 36. Remember this pattern, because it helps a lot when we start factoring."},
 {s:"Your turn. Try problems 4, 5, and 6."}]);
 
-SID='v72c';
+SID='v72c2';
 add('box-area','7.2','Bigger boxes, perimeter & area',`
 ${watch(`<div class="pt b" data-b="1">${T('(3x + 2)(6x^2 − x + 4)')} <span class="why">More terms? Make the box bigger.</span></div>
 <div class="two" style="align-items:center"><div>
@@ -574,10 +574,14 @@ ${turn([{n:1,wide:true,q:'(x + 2)(x^2 + 3x − 1)',a:pin('std:x^3+5x^2+5x-2'),hi
  <div class="cmp lin b" data-b="5"><div class="ch1" style="color:var(--green)">PERIMETER</div><div class="cbig">Distance <b>around</b>: P = 2L + 2W</div><div class="why">Units: m, cm, ft (not squared)</div></div>
  <div class="cmp exp b" data-b="6"><div class="ch1" style="color:var(--blue)">AREA</div><div class="cbig">Space <b>inside</b>: A = L · W</div><div class="why">Units: <b>squared</b>: ${T('m^2, cm^2, ft^2')}</div></div>
 </div>
-${watch(`<div class="rectrow"><div class="rect b" data-b="7"><span class="rw">4x + 3 m</span><span class="rh">2x + 2 m</span></div><div style="flex:1">
+${watch(`<div class="rectrow"><div class="rect b" data-b="7"><span class="rw">4x + 3 m</span><span class="rh">2x + 2 m</span></div></div>
+<div class="two" style="margin-top:6px"><div>
 <div class="pt b" data-b="7" style="font-size:18px">Find the <b>perimeter</b>.</div>
-${step(1,'Plug into P = 2L + 2W','2(4x + 3) + 2(2x + 2)',8)}${step(2,'Distribute, then combine','8x + 6 + 4x + 4',9)}${res('P = 12x + 10 m',10)}</div></div>`)}
-${turn([{n:2,wide:true,q:'Find the <b>area</b> of the same rectangle (length 4x + 3 m, width 2x + 2 m).',a:lns(lab('A =',pin('std:8x^2+14x+6',10)),lab('Units',chs(['m','m²'],'m²'))),hint:'A = (4x + 3)(2x + 2). Box: 8x², 8x, 6x, 6. Area units are squared.'}])}`,[
+${step(1,'Plug into P = 2L + 2W','2(4x + 3) + 2(2x + 2)',8)}${step(2,'Distribute, then combine','8x + 6 + 4x + 4',9)}${res('P = 12x + 10 m',10)}</div>
+<div>
+<div class="pt b" data-b="11" style="font-size:18px">Find the <b>area</b>.</div>
+${step(1,'Plug into A = L · W','(4x + 3)(2x + 2)',11)}${step(2,'Box it, then combine','8x^2 + 8x + 6x + 6',12)}${res('A = 8x^2 + 14x + 6 m^2',13)}</div></div>`)}
+${turn([{n:2,wide:true,q:'A rectangle is 3x + 5 ft long and x + 4 ft wide. Find the <b>perimeter</b> and the <b>area</b>. Don\'t forget units!',a:lns(lab('P =',pin('std:8x+18',8)),lab('Units',chs(['ft','ft²'],'ft')),lab('A =',pin('std:3x^2+17x+20',10)),lab('Units',chs(['ft','ft²'],'ft²'))),hint:'P = 2(3x + 5) + 2(x + 4) = 6x + 10 + 2x + 8. A = (3x + 5)(x + 4): box it to get 3x², 12x, 5x, 20. Perimeter units are not squared; area units are.'}])}`,[
 {s:"Lesson 7.2, continued. Bigger boxes, and perimeter and area."},
 {b:1,s:"When there are more terms, just make the box bigger. 3 x plus 2, times 6 x squared, minus x, plus 4. That's a 2 by 3 box."},
 {b:2,s:"Step 1. Fill all 6 squares. 18 x cubed, negative 3 x squared, 12 x. Then 12 x squared, negative 2 x, and 8."},
@@ -590,9 +594,12 @@ ${turn([{n:2,wide:true,q:'Find the <b>area</b> of the same rectangle (length 4x 
 {b:8,s:"Step 1. Plug into the formula. 2 times 4 x plus 3, plus 2 times 2 x plus 2."},
 {b:9,s:"Step 2. Distribute. 8 x plus 6, plus 4 x plus 4. Then combine like terms."},
 {b:10,s:"The perimeter is 12 x plus 10 meters. Don't forget to write the units."},
-{s:"Your turn. Try problem 2. Find the area of the same rectangle, and pick the right units."}]);
+{b:11,s:"Now let's find the area of the same rectangle. Plug into A equals L times W. That's 4 x plus 3, times 2 x plus 2."},
+{b:12,s:"Box it. 8 x squared, 8 x, 6 x, and 6. Then combine like terms. 8 x plus 6 x is 14 x."},
+{b:13,s:"The area is 8 x squared, plus 14 x, plus 6, square meters. Area units are always squared."},
+{s:"Your turn. Try problem 2. Find the perimeter and the area of the new rectangle, and pick the right units for each."}]);
 
-SID='v75a';
+SID='v75a2';
 add('gcf','7.5','Greatest common factor (GCF)',`
 ${rule('<u>Factoring</u> = un-multiplying. Pull out what <u>every</u> term shares.','','<b>Numbers:</b> the biggest number that goes into all of them. <b>Variables:</b> the <b>smallest</b> exponent.',1)}
 ${watch(`<div class="pt b" data-b="2">${T('15x^3 + 20x^2 − 25x')}</div>
@@ -601,11 +608,9 @@ ${step(1,'Biggest number into 15, 20, 25','5',3)}${step(2,'Smallest exponent of 
 <div class="note b" data-b="9"><b>Whole term pulled out?</b> Leave a <b>1</b>.<br>${T('c^3 + c^2 + c = c(c^2 + c + <b>1</b>)')}</div></div>
 ${turn([
  {n:1,q:'3n^3 − 12n^2',a:pin('fac:3n^2(n-4)'),hint:'Biggest number into 3 and 12 is 3. Smallest exponent of n is 2. So the GCF is 3n².'},
- {n:2,q:'21b^2 − 7b',a:pin('fac:7b(3b-1)'),hint:'GCF is 7b. 7b ÷ 7b = 1, so the last term is −1.'},
- {n:3,q:'12a^2 − 6a + 9',a:pin('fac:3(4a^2-2a+3)'),hint:'9 has no a, so only a number comes out. Biggest number into 12, 6, 9 is 3.'},
- {n:4,q:'10x^3 + 12x^2 + 18x',a:pin('fac:2x(5x^2+6x+9)'),hint:'Biggest number into 10, 12, 18 is 2. Smallest exponent of x is 1.'},
- {n:5,q:'12x^5 + 18x^4',a:pin('fac:6x^4(2x+3)'),hint:'Biggest number into 12 and 18 is 6. Smallest exponent is 4.'},
- {n:6,q:'20x^4 + 10x^2',a:pin('fac:10x^2(2x^2+1)'),hint:'GCF is 10x². 10x² ÷ 10x² = 1, so leave a 1.'}])}`,[
+ {n:2,q:'12a^2 − 6a + 9',a:pin('fac:3(4a^2-2a+3)'),hint:'9 has no a, so only a number comes out. Biggest number into 12, 6, 9 is 3.'},
+ {n:3,q:'10x^3 + 12x^2 + 18x',a:pin('fac:2x(5x^2+6x+9)'),hint:'Biggest number into 10, 12, 18 is 2. Smallest exponent of x is 1.'},
+ {n:4,q:'20x^4 + 10x^2',a:pin('fac:10x^2(2x^2+1)'),hint:'GCF is 10x². 10x² ÷ 10x² = 1, so leave a 1.'}])}`,[
 {s:"Lesson 7.5. The greatest common factor, or GCF."},
 {b:1,s:"Factoring is un-multiplying. We pull out whatever every term has in common. For numbers, find the biggest number that goes into all of them. For variables, take the smallest exponent."},
 {b:2,s:"Let's factor 15 x cubed, plus 20 x squared, minus 25 x."},
@@ -616,7 +621,7 @@ ${turn([
 {b:7,s:"The answer is 5 x, times 3 x squared plus 4 x minus 5. You can check it by multiplying back."},
 {b:8,s:"Here are two more. 2 n squared minus 6 is 2 times n squared minus 3. And 2 n squared minus n is n times 2 n minus 1."},
 {b:9,s:"If you pull out a whole term, leave a 1 behind. c cubed plus c squared plus c is c times c squared plus c plus 1."},
-{s:"Your turn. Try problems 1 through 6. Type the GCF, then the parentheses, with no spaces needed."}]);
+{s:"Your turn. Try problems 1 through 4. Type the GCF, then the parentheses, with no spaces needed."}]);
 
 SID='v75b';
 add('zpp','7.5','Zero product property (ZPP)',`
@@ -703,7 +708,7 @@ ${turn([
 {b:11,s:"The answers are negative 5 thirds, and negative 4."},
 {s:"Your turn. Try problems 1 through 4."}]);
 
-SID='v79c';
+SID='v79c2';
 add('factor-a1','7.9','Factoring trinomials when a = 1',`
 ${rule('x^2 + bx + c → (x + __)(x + __)','','Find two numbers that <b>multiply to c</b> and <b>add to b</b>. They go right into the ( ).',1)}
 <div class="two b" data-b="2"><div class="note" style="margin:0;text-align:center"><b>c is +</b> → same signs<br><span class="why">both + if b is +, both − if b is −</span></div><div class="note" style="margin:0;text-align:center"><b>c is −</b> → different signs<br><span class="why">one +, one −</span></div></div>
@@ -717,11 +722,9 @@ ${watch(`<div class="exs">
 <div class="note b" data-b="9">Check: multiply it back. ${T('(x + 2)(x + 3) = x^2 + 3x + 2x + 6 = x^2 + 5x + 6')} ✓</div>`)}
 ${turn([
  {n:1,q:'x^2 + 7x + 10',a:pin('fac:(x+2)(x+5)'),hint:'Which two numbers multiply to 10 and add to 7?'},
- {n:2,q:'x^2 + 8x + 12',a:pin('fac:(x+2)(x+6)'),hint:'Multiply to 12, add to 8.'},
- {n:3,q:'x^2 − 8x + 15',a:pin('fac:(x-3)(x-5)'),hint:'c is +, b is −, so both numbers are negative. Multiply to 15, add to −8.'},
- {n:4,q:'x^2 + 2x − 15',a:pin('fac:(x+5)(x-3)'),hint:'c is −, so one number is + and one is −. Multiply to −15, add to 2.'},
- {n:5,q:'x^2 − 5x − 14',a:pin('fac:(x-7)(x+2)'),hint:'Multiply to −14, add to −5.'},
- {n:6,q:'x^2 − 9x + 18',a:pin('fac:(x-3)(x-6)'),hint:'Both negative. Multiply to 18, add to −9.'}])}`,[
+ {n:2,q:'x^2 − 8x + 15',a:pin('fac:(x-3)(x-5)'),hint:'c is +, b is −, so both numbers are negative. Multiply to 15, add to −8.'},
+ {n:3,q:'x^2 + 2x − 15',a:pin('fac:(x+5)(x-3)'),hint:'c is −, so one number is + and one is −. Multiply to −15, add to 2.'},
+ {n:4,q:'x^2 − 5x − 14',a:pin('fac:(x-7)(x+2)'),hint:'Multiply to −14, add to −5.'}])}`,[
 {s:"Lesson 7.9. Factoring trinomials. We'll start with the easier kind, when there's no number in front of x squared. That means a is 1."},
 {b:1,s:"For x squared plus b x plus c, find two numbers that multiply to c and add to b. Those two numbers go right into the parentheses."},
 {b:2,s:"Watch the signs. If c is positive, both numbers have the same sign: both plus if b is plus, both minus if b is minus. If c is negative, the numbers have different signs."},
@@ -732,9 +735,9 @@ ${turn([
 {b:7,s:"We need two numbers that multiply to negative 12 and add to negative 1. c is negative, so one is plus and one is minus. Negative 4 and 3 work."},
 {b:8,s:"So the answer is x minus 4, times x plus 3."},
 {b:9,s:"Always check by multiplying back. x plus 2, times x plus 3, gives x squared plus 5 x plus 6. It matches."},
-{s:"Your turn. Try problems 1 through 6."}]);
+{s:"Your turn. Try problems 1 through 4."}]);
 
-SID='v79a';
+SID='v79a2';
 add('trinomials','7.9','Factoring trinomials when a > 1',`
 <div class="note" style="text-align:center">${T('ax^2 + bx + c')} with a number in front of ${T('x^2')}? Use the <b>ac method</b>.</div>
 <div class="order b" data-b="1">
@@ -745,12 +748,10 @@ ${watch(`<div class="pt b" data-b="2">${T('3x^2 − 7x − 6')} <span class="why
 ${step(2,'a · c','3 · (−6) = −18',3)}${step(3,'× to −18 and + to −7','2 and −9',4)}${step(4,'Split −7x','3x^2 + 2x − 9x − 6',5)}${step(5,'Grouping','x(3x + 2) − 3(3x + 2)',6)}${res('(x − 3)(3x + 2)',7)}</div>
 <table class="ftab b" data-b="4"><tr><th>× to −18</th><th>+</th></tr><tr><td>1, −18</td><td>−17</td></tr><tr><td>−1, 18</td><td>17</td></tr><tr class="win"><td>2, −9</td><td>−7 ✓</td></tr><tr><td>−2, 9</td><td>7</td></tr><tr><td>3, −6</td><td>−3</td></tr><tr><td>−3, 6</td><td>3</td></tr></table></div>`)}
 ${turn([
- {n:1,q:'5x^2 + 22x + 8',a:pin('fac:(x+4)(5x+2)'),hint:'ac = 40. 2 and 20 add to 22. Split: 5x² + 2x + 20x + 8, then group.'},
- {n:2,q:'2x^2 + 7x + 3',a:pin('fac:(2x+1)(x+3)'),hint:'ac = 6. 1 and 6 add to 7. Split: 2x² + x + 6x + 3, then group.'},
- {n:3,q:'3x^2 + 10x + 8',a:pin('fac:(3x+4)(x+2)'),hint:'ac = 24. 4 and 6 add to 10. Split: 3x² + 4x + 6x + 8, then group.'},
- {n:4,q:'2x^2 − 5x − 3',a:pin('fac:(2x+1)(x-3)'),hint:'ac = −6. 1 and −6 add to −5. Split: 2x² + x − 6x − 3, then group.'},
- {n:5,q:'6x^2 + 11x + 3',a:pin('fac:(3x+1)(2x+3)'),hint:'ac = 18. 2 and 9 add to 11. Split: 6x² + 2x + 9x + 3, then group.'},
- {n:6,q:'2x^2 + 6x + 4 <span class="why">GCF first!</span>',a:pin('fac:2(x+1)(x+2)'),hint:'GCF first: 2(x² + 3x + 2). Then factor what is inside.'}])}`,[
+ {n:1,q:'2x^2 + 7x + 3',a:pin('fac:(2x+1)(x+3)'),hint:'ac = 6. 1 and 6 add to 7. Split: 2x² + x + 6x + 3, then group.'},
+ {n:2,q:'3x^2 − 10x + 8',a:pin('fac:(3x-4)(x-2)'),hint:'ac = 24. b is − and c is +, so both numbers are negative. −4 and −6 add to −10. Split: 3x² − 6x − 4x + 8, then group.'},
+ {n:3,q:'2x^2 − 5x − 3',a:pin('fac:(2x+1)(x-3)'),hint:'ac = −6. 1 and −6 add to −5. Split: 2x² + x − 6x − 3, then group.'},
+ {n:4,q:'2x^2 + 6x + 4 <span class="why">GCF first!</span>',a:pin('fac:2(x+1)(x+2)'),hint:'GCF first: 2(x² + 3x + 2). Then factor what is inside.'}])}`,[
 {s:"Lesson 7.9, continued. Factoring trinomials when a is bigger than 1. That's when there's a number in front of x squared. We use the a c method."},
 {b:1,s:"Here are the steps. One, write it in standard form, and take out a GCF if there is one. Two, find a times c. Three, find two numbers that multiply to a c, and add to b. Four, use those two numbers to split the middle term. Five, factor by grouping."},
 {b:2,s:"Let's factor 3 x squared, minus 7 x, minus 6. Here, a is 3, b is negative 7, and c is negative 6. There's no GCF."},
@@ -759,7 +760,7 @@ ${turn([
 {b:5,s:"Step 4. Split the middle term. Negative 7 x becomes plus 2 x, minus 9 x."},
 {b:6,s:"Step 5. Factor by grouping. x times 3 x plus 2, minus 3 times 3 x plus 2."},
 {b:7,s:"The answer is x minus 3, times 3 x plus 2."},
-{s:"Your turn. Try problems 1 through 6. Check each answer by multiplying it back."}]);
+{s:"Your turn. Try problems 1 through 4. Check each answer by multiplying it back."}]);
 
 SID='v79b';
 add('factor-solve','7.9','Factor & solve',`
@@ -800,7 +801,7 @@ add('summary','★','Unit 7 summary',`
   <div><span class="on">3</span><b>3 terms?</b> ac method<br><span class="why">× to ac, + to b, split, group</span></div></div>
  <div class="note"><b>Check every answer:</b> multiply your factors back together. You should get what you started with.</div></div>`,[
 {s:"Here's a quick summary of Unit 7."},
-{b:1,s:"Vocabulary. Standard form means biggest exponent first. The degree is the biggest exponent, and the leading coefficient is the number in front of the first term. We name a polynomial by its degree and its number of terms."},
+{b:1,s:"Vocabulary. Standard form means biggest exponent first. The degree is the biggest exponent, and the leading coefficient is the number in front of the first term, in standard form. We name a polynomial by its degree and its number of terms."},
 {b:2,s:"To add, combine like terms. To subtract, change every sign in the second parentheses, then add."},
 {b:3,s:"To multiply, multiply every term by every term. A box helps. A squared binomial means write it out twice. Conjugates make the middle terms cancel."},
 {b:4,s:"The zero product property. If factors multiply to zero, set each factor equal to zero and solve."},

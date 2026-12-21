@@ -176,7 +176,7 @@ ${header('7.1', 'Polynomial in Standard Form')}
   <tr><td>Like terms</td><td>Same variable <b>and</b> same exponent</td><td>6x<sup>4</sup> &amp; 3x<sup>4</sup> ✓ &nbsp;&nbsp; 6x<sup>2</sup> &amp; 3x ✗</td></tr>
   <tr><td>Standard form</td><td><b>Biggest exponent first</b>, then go down</td><td>5x<sup>4</sup> − 3x<sup>2</sup> + x − 7</td></tr>
   <tr><td>Degree</td><td>The <b>biggest exponent</b></td><td>degree = <b class="hl">4</b></td></tr>
-  <tr><td>Leading coef.</td><td>The number in front of the <b>first</b> term</td><td>leading coef. = <b class="hl">5</b></td></tr>
+  <tr><td>Leading coef.</td><td>The number in front of the <b>first term when in standard form</b></td><td>leading coef. = <b class="hl">5</b></td></tr>
   <tr><td>Constant</td><td>Just a number, no variable</td><td>constant = <b class="hl">−7</b></td></tr>
 </table>
 ${watch(`
@@ -381,17 +381,30 @@ ${turn(`
     <div class="kw">Units: <b>squared</b> &nbsp; m<sup>2</sup>, cm<sup>2</sup>, ft<sup>2</sup></div>
   </div>
 </div>
-<div class="rectrow">
-  <div class="rect"><span class="rw">4x + 3 m</span><span class="rh">2x + 2 m</span></div>
-  <div class="watch" style="flex:1;margin:0"><div class="tag">Watch Me</div>
-    <div class="pq">Find the <b>perimeter</b>.</div>
-    ${step(1, 'Plug into P = 2L + 2W', '2(4x + 3) + 2(2x + 2)')}
-    ${step(2, 'Distribute, combine', '8x + 6 + 4x + 4')}
-    ${result('P = 12x + 10 m')}
+<div class="watch pa-watch"><div class="tag">Watch Me</div>
+  <div class="pa2">
+    <div class="rect sm"><span class="rw">4x + 3 m</span><span class="rh">2x + 2 m</span></div>
+    <div>
+      <div class="pq"><b>Perimeter</b> &nbsp;<span class="small">P = 2L + 2W</span></div>
+      <div class="step"><span class="sn">1</span><span class="sm">2(4x + 3) + 2(2x + 2)</span></div>
+      <div class="step"><span class="sn">2</span><span class="sm">8x + 6 + 4x + 4</span></div>
+      ${result('P = 12x + 10 m')}
+    </div>
+    <div>
+      <div class="pq"><b>Area</b> &nbsp;<span class="small">A = L · W</span></div>
+      <div class="step"><span class="sn">1</span><span class="sm">(4x + 3)(2x + 2)</span></div>
+      <div class="step"><span class="sn">2</span><span class="sm">8x<sup>2</sup> + 8x + 6x + 6</span></div>
+      ${result('A = 8x<sup>2</sup> + 14x + 6 m<sup>2</sup>')}
+    </div>
   </div>
 </div>
 ${turn(`
-  <div class="prob" style="min-height:118px"><div class="pq"><b>2.</b> Find the <b>area</b> of the same rectangle. Don't forget units!</div><div class="pa">${ans('A = 8x<sup>2</sup> + 14x + 6 m<sup>2</sup>')}</div></div>
+  <div class="prob" style="min-height:124px"><div class="pq"><b>2.</b> Find the <b>perimeter</b> and the <b>area</b> of this rectangle. Don't forget units!</div>
+    <div class="pa-turn">
+      <div class="rect sm"><span class="rw">3x + 5 ft</span><span class="rh">x + 4 ft</span></div>
+      <div class="pa">Perimeter:<br>${ans('P = 8x + 18 ft')}</div>
+      <div class="pa">Area:<br>${ans('A = 3x<sup>2</sup> + 17x + 20 ft<sup>2</sup>')}</div>
+    </div></div>
 `, 1)}
 `);
 
@@ -414,12 +427,10 @@ ${watch(`
 </div>
 ${turn(`
   ${prob(1, '3n<sup>3</sup> − 12n<sup>2</sup>', '3n<sup>2</sup>(n − 4)', { h: 140 })}
-  ${prob(2, '21b<sup>2</sup> − 7b', '7b(3b − 1)', { h: 140 })}
-  ${prob(3, '12a<sup>2</sup> − 6a + 9', '3(4a<sup>2</sup> − 2a + 3)', { h: 140 })}
-  ${prob(4, '10x<sup>3</sup> + 12x<sup>2</sup> + 18x', '2x(5x<sup>2</sup> + 6x + 9)', { h: 140 })}
-  ${prob(5, '12x<sup>5</sup> + 18x<sup>4</sup>', '6x<sup>4</sup>(2x + 3)', { h: 140 })}
-  ${prob(6, '20x<sup>4</sup> + 10x<sup>2</sup>', '10x<sup>2</sup>(2x<sup>2</sup> + 1)', { h: 140 })}
-`)}
+  ${prob(2, '12a<sup>2</sup> − 6a + 9', '3(4a<sup>2</sup> − 2a + 3)', { h: 140 })}
+  ${prob(3, '10x<sup>3</sup> + 12x<sup>2</sup> + 18x', '2x(5x<sup>2</sup> + 6x + 9)', { h: 140 })}
+  ${prob(4, '20x<sup>4</sup> + 10x<sup>2</sup>', '10x<sup>2</sup>(2x<sup>2</sup> + 1)', { h: 140 })}
+`, 2)}
 `);
 
 // 7.5 B: ZPP
@@ -543,12 +554,10 @@ ${watch(`
 `)}
 ${turn(`
   ${prob(1, 'x<sup>2</sup> + 7x + 10', '(x + 2)(x + 5)', { h: 172 })}
-  ${prob(2, 'x<sup>2</sup> + 8x + 12', '(x + 2)(x + 6)', { h: 172 })}
-  ${prob(3, 'x<sup>2</sup> − 8x + 15', '(x − 3)(x − 5)', { h: 172 })}
-  ${prob(4, 'x<sup>2</sup> + 2x − 15', '(x + 5)(x − 3)', { h: 172 })}
-  ${prob(5, 'x<sup>2</sup> − 5x − 14', '(x − 7)(x + 2)', { h: 172 })}
-  ${prob(6, 'x<sup>2</sup> − 9x + 18', '(x − 3)(x − 6)', { h: 172 })}
-`)}
+  ${prob(2, 'x<sup>2</sup> − 8x + 15', '(x − 3)(x − 5)', { h: 172 })}
+  ${prob(3, 'x<sup>2</sup> + 2x − 15', '(x + 5)(x − 3)', { h: 172 })}
+  ${prob(4, 'x<sup>2</sup> − 5x − 14', '(x − 7)(x + 2)', { h: 172 })}
+`, 2)}
 `);
 
 // 7.9 B: a > 1 (ac method)
@@ -579,13 +588,11 @@ ${watch(`
   </div>
 `)}
 ${turn(`
-  ${prob(1, '5x<sup>2</sup> + 22x + 8', '(x + 4)(5x + 2)', { h: 185 })}
-  ${prob(2, '2x<sup>2</sup> + 7x + 3', '(2x + 1)(x + 3)', { h: 185 })}
-  ${prob(3, '3x<sup>2</sup> + 10x + 8', '(3x + 4)(x + 2)', { h: 185 })}
-  ${prob(4, '2x<sup>2</sup> − 5x − 3', '(2x + 1)(x − 3)', { h: 185 })}
-  ${prob(5, '6x<sup>2</sup> + 11x + 3', '(3x + 1)(2x + 3)', { h: 185 })}
-  ${prob(6, '2x<sup>2</sup> + 6x + 4 &nbsp;<span class="small">GCF first!</span>', '2(x + 1)(x + 2)', { h: 185 })}
-`)}
+  ${prob(1, '2x<sup>2</sup> + 7x + 3', '(2x + 1)(x + 3)', { h: 185 })}
+  ${prob(2, '3x<sup>2</sup> − 10x + 8', '(3x − 4)(x − 2)', { h: 185 })}
+  ${prob(3, '2x<sup>2</sup> − 5x − 3', '(2x + 1)(x − 3)', { h: 185 })}
+  ${prob(4, '2x<sup>2</sup> + 6x + 4 &nbsp;<span class="small">GCF first!</span>', '2(x + 1)(x + 2)', { h: 185 })}
+`, 2)}
 `);
 
 // 7.9 B: factor and solve
@@ -873,6 +880,17 @@ table.ntab td:last-child { white-space: nowrap; }
 .rectrow .step { grid-template-columns: 24px 170px 1fr; }
 .rect .rw { position: absolute; bottom: -24px; left: 0; right: 0; text-align: center; font-size: 15px; }
 .rect .rh { position: absolute; left: 158px; top: 34px; font-size: 15px; white-space: nowrap; }
+.pa-watch .pa2 { display: grid; grid-template-columns: 190px 1fr 1fr; gap: 12px; align-items: center; }
+.pa-watch .pa2 > div + div + div { border-left: 1.5px dotted #bbb; padding-left: 12px; }
+.pa-watch .step { grid-template-columns: 24px 1fr; }
+.pa-watch .boxed { font-size: 18px; }
+.pa-watch .result { text-align: left; }
+.pa-turn { display: flex; align-items: flex-end; gap: 24px; margin-top: 8px; }
+.pa-turn .pa { flex: 1; font-size: 15px; color: #555; text-align: left; }
+.pa-turn .pa + .pa { flex: 1.5; }
+.pa-watch .pq { white-space: nowrap; }
+.rect.sm { width: 120px; height: 62px; margin: 0 70px 24px 0; }
+.rect.sm .rh { left: 128px; top: 24px; }
 
 .acsteps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; background: #eef3f9; border: 2px solid #1f3a5f; border-radius: 10px; padding: 8px 10px; font-size: 14px; text-align: center; }
 table.ftab { border-collapse: collapse; font-size: 15px; }
