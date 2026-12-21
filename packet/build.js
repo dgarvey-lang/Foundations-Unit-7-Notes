@@ -10,9 +10,20 @@ const ans = (h) => `<span class="ans">${h}</span>`;
 const step = (n, label, math) =>
   `<div class="step"><span class="sn">${n}</span><span class="sl">${label}</span><span class="sm">${math}</span></div>`;
 
-function prob(num, q, a, { h = 110, wide = false } = {}) {
+const yn2 = (sf, name) => `${sf}, ${name}`;
+// answers collected for the "Check your answers" strip shown under each Your Turn in the student copy
+let CHK = [];
+const chk = (num, a) => { CHK.push(`<span><b>${num}.</b> ${a}</span>`); return ''; };
+function checkStrip() {
+  const long = CHK.join(' ').replace(/<[^>]+>/g, '').length > 120;
+  const out = CHK.length ? `<div class="chkans studentonly${long ? ' long' : ''}"><b>Check your answers:</b> ${CHK.join('')}</div>` : '';
+  CHK = [];
+  return out;
+}
+function prob(num, q, a, { h = 110, wide = false, w = '' } = {}) {
+  chk(num, a);
   return `<div class="prob${wide ? ' wide' : ''}" style="min-height:${h}px">
-    <div class="pq"><b>${num}.</b> ${q}</div>
+    <div class="pq"><b>${num}.</b> ${q}</div>${w ? `<div class="work keyonly">${w}</div>` : ''}
     <div class="pa">${ans(a)}</div>
   </div>`;
 }
@@ -26,7 +37,7 @@ function rule(big, formula, extra = '') {
 }
 
 const watch = (inner) => `<div class="watch"><div class="tag">Watch Me</div>${inner}</div>`;
-const turn = (inner, cols = 3) => `<div class="turn"><div class="tag">Your Turn</div><div class="grid c${cols}">${inner}</div></div>`;
+const turn = (inner, cols = 3) => `<div class="turn"><div class="tag">Your Turn</div><div class="grid c${cols}">${inner}</div>${checkStrip()}</div>`;
 const result = (h) => `<div class="result">Answer: <span class="boxed">${h}</span></div>`;
 
 // circle-the-choice, with the right one circled in the key
@@ -83,6 +94,7 @@ const fill = (a, w = 150) => `<span class="ln" style="min-width:${w}px">${ans(a)
 const sup = (n) => `<sup>${n}</sup>`;
 // standard-form problem (row layout)
 function sfProb(num, q, yn, sf, lc, deg) {
+  chk(num, `${yn}, LC ${lc}, degree ${deg}${yn === 'No' ? `, ${sf}` : ''}`);
   return `<div class="sfp">
     <div class="pq"><b>${num}.</b> ${q}</div>
     <div class="sfrow">
@@ -95,6 +107,7 @@ function sfProb(num, q, yn, sf, lc, deg) {
 }
 // classify problem
 function clProb(num, q, sf, name, h = 150) {
+  chk(num, yn2(sf, name));
   return `<div class="prob" style="min-height:${h}px">
     <div class="pq"><b>${num}.</b> ${q}</div>
     <div class="cl"><div>Standard form: ${fill(sf, 190)}</div><div>Name: ${fill(name, 220)}</div></div>
@@ -189,6 +202,7 @@ ${watch(`
 <div class="turn"><div class="tag">Your Turn</div>
   ${sfProb(1, '7x<sup>3</sup> − 3x<sup>2</sup> + ' + fr(1, 2) + 'x + 5', 'Yes', '7x<sup>3</sup> − 3x<sup>2</sup> + ½x + 5', '7', '3')}
   ${sfProb(2, 'a<sup>3</sup> − 4a<sup>7</sup> + 9 − ' + fr(2, 3) + 'a<sup>12</sup>', 'No', '−⅔a<sup>12</sup> − 4a<sup>7</sup> + a<sup>3</sup> + 9', '−⅔', '12')}
+  ${checkStrip()}
 </div>
 `);
 
@@ -261,10 +275,10 @@ ${watch(`
 `)}
 <div class="note"><b>Tip:</b> Mark like terms with the same shape (underline, circle, box) so you don't miss any.</div>
 ${turn(`
-  ${prob(1, '(4v − 2v<sup>3</sup> − 3v<sup>4</sup>) + (1 + 8v + 4v<sup>3</sup>)', '−3v<sup>4</sup> + 2v<sup>3</sup> + 12v + 1', { h: 175 })}
-  ${prob(2, '(5x<sup>2</sup> + 2x − 1) + (x<sup>2</sup> − 6x + 4)', '6x<sup>2</sup> − 4x + 3', { h: 175 })}
-  ${prob(3, '(x<sup>3</sup> − 2x<sup>2</sup> + 5) − (x<sup>3</sup> + 5x − 7)', '−2x<sup>2</sup> − 5x + 12', { h: 175 })}
-  ${prob(4, '(4y<sup>2</sup> + 3y) − (y<sup>2</sup> − 2y + 6)', '3y<sup>2</sup> + 5y − 6', { h: 175 })}
+  ${prob(1, '(4v − 2v<sup>3</sup> − 3v<sup>4</sup>) + (1 + 8v + 4v<sup>3</sup>)', '−3v<sup>4</sup> + 2v<sup>3</sup> + 12v + 1', { w: '−3v<sup>4</sup> + (−2v<sup>3</sup> + 4v<sup>3</sup>) + (4v + 8v) + 1', h: 175 })}
+  ${prob(2, '(5x<sup>2</sup> + 2x − 1) + (x<sup>2</sup> − 6x + 4)', '6x<sup>2</sup> − 4x + 3', { w: '(5x<sup>2</sup> + x<sup>2</sup>) + (2x − 6x) + (−1 + 4)', h: 175 })}
+  ${prob(3, '(x<sup>3</sup> − 2x<sup>2</sup> + 5) − (x<sup>3</sup> + 5x − 7)', '−2x<sup>2</sup> − 5x + 12', { w: 'x<sup>3</sup> − 2x<sup>2</sup> + 5 − x<sup>3</sup> − 5x + 7', h: 175 })}
+  ${prob(4, '(4y<sup>2</sup> + 3y) − (y<sup>2</sup> − 2y + 6)', '3y<sup>2</sup> + 5y − 6', { w: '4y<sup>2</sup> + 3y − y<sup>2</sup> + 2y − 6', h: 175 })}
 `, 2)}
 `);
 
@@ -302,10 +316,10 @@ ${watch(`
   ${result('x<sup>2</sup> − x − 12')}
 `)}
 ${turn(`
-  ${prob(1, '(n + 2)(n − 4)', 'n<sup>2</sup> − 2n − 8', { h: 146 })}
-  ${prob(2, '(x − 3)(x + 3)', 'x<sup>2</sup> − 9', { h: 146 })}
-  ${prob(3, '(2x<sup>2</sup> − 6)(5x<sup>2</sup> + 3)', '10x<sup>4</sup> − 24x<sup>2</sup> − 18', { h: 146 })}
-  ${prob(4, '(3x + 1)(x − 5)', '3x<sup>2</sup> − 14x − 5', { h: 146 })}
+  ${prob(1, '(n + 2)(n − 4)', 'n<sup>2</sup> − 2n − 8', { w: 'n<sup>2</sup> − 4n + 2n − 8', h: 146 })}
+  ${prob(2, '(x − 3)(x + 3)', 'x<sup>2</sup> − 9', { w: 'x<sup>2</sup> + 3x − 3x − 9', h: 146 })}
+  ${prob(3, '(2x<sup>2</sup> − 6)(5x<sup>2</sup> + 3)', '10x<sup>4</sup> − 24x<sup>2</sup> − 18', { w: '10x<sup>4</sup> + 6x<sup>2</sup> − 30x<sup>2</sup> − 18', h: 146 })}
+  ${prob(4, '(3x + 1)(x − 5)', '3x<sup>2</sup> − 14x − 5', { w: '3x<sup>2</sup> − 15x + x − 5', h: 146 })}
 `, 2)}
 `);
 
@@ -327,9 +341,9 @@ ${watch(`
   </div>
 `)}
 ${turn(`
-  ${prob(1, '(n − 1)<sup>2</sup>', 'n<sup>2</sup> − 2n + 1', { h: 104 })}
-  ${prob(2, '(c + 7)<sup>2</sup>', 'c<sup>2</sup> + 14c + 49', { h: 104 })}
-  ${prob(3, '(3x − 5)<sup>2</sup>', '9x<sup>2</sup> − 30x + 25', { h: 104 })}
+  ${prob(1, '(n − 1)<sup>2</sup>', 'n<sup>2</sup> − 2n + 1', { w: '(n − 1)(n − 1)', h: 104 })}
+  ${prob(2, '(c + 7)<sup>2</sup>', 'c<sup>2</sup> + 14c + 49', { w: '(c + 7)(c + 7)', h: 104 })}
+  ${prob(3, '(3x − 5)<sup>2</sup>', '9x<sup>2</sup> − 30x + 25', { w: '(3x − 5)(3x − 5)', h: 104 })}
 `)}
 <div class="diffh"><u>Conjugates</u>: opposite middle signs. <b>NOT</b> the same as squaring!</div><div class="diff"><div><b>(x + 6)<sup>2</sup></b> = (x + 6)(x <b class="blu">+</b> 6)<br><span class="small">Same signs: middle terms <b>add</b></span><br><b>x<sup>2</sup> + 12x + 36</b></div><div class="ne">≠</div><div><b>(x + 6)(x <b class="red">−</b> 6)</b><br><span class="small">Opposite signs: middle terms <b>cancel</b></span><br><b>x<sup>2</sup> − 36</b></div></div>
 
@@ -344,9 +358,9 @@ ${watch(`
   </div>
 `)}
 ${turn(`
-  ${prob(4, '(x − 5)(x + 5)', 'x<sup>2</sup> − 25', { h: 104 })}
-  ${prob(5, '(n + 8)(n − 8)', 'n<sup>2</sup> − 64', { h: 104 })}
-  ${prob(6, '(2x − 3)(2x + 3)', '4x<sup>2</sup> − 9', { h: 104 })}
+  ${prob(4, '(x − 5)(x + 5)', 'x<sup>2</sup> − 25', { w: 'x<sup>2</sup> + 5x − 5x − 25', h: 104 })}
+  ${prob(5, '(n + 8)(n − 8)', 'n<sup>2</sup> − 64', { w: 'n<sup>2</sup> − 8n + 8n − 64', h: 104 })}
+  ${prob(6, '(2x − 3)(2x + 3)', '4x<sup>2</sup> − 9', { w: '4x<sup>2</sup> + 6x − 6x − 9', h: 104 })}
 `)}
 `);
 
@@ -367,7 +381,7 @@ ${watch(`
 ${turn(`
   <div class="prob" style="min-height:150px"><div class="pq"><b>1.</b> (x + 2)(x<sup>2</sup> + 3x − 1)</div>
     <div class="row-ans">${box({ top: ['x<sup>2</sup>', '+3x', '−1'], left: ['x', '+2'], cells: [['x<sup>3</sup>', '3x<sup>2</sup>', '−x'], ['2x<sup>2</sup>', '6x', '−2']], hide: true, small: true })}
-    <div class="pa">${ans('x<sup>3</sup> + 5x<sup>2</sup> + 5x − 2')}</div></div></div>
+    <div class="pa">${ans('x<sup>3</sup> + 5x<sup>2</sup> + 5x − 2')}</div></div></div>${chk(1, 'x<sup>3</sup> + 5x<sup>2</sup> + 5x − 2')}
 `, 1)}
 <div class="compare">
   <div class="cmp lin">
@@ -399,12 +413,12 @@ ${turn(`
   </div>
 </div>
 ${turn(`
-  <div class="prob" style="min-height:124px"><div class="pq"><b>2.</b> Find the <b>perimeter</b> and the <b>area</b> of this rectangle. Don't forget units!</div>
+  <div class="prob" style="min-height:116px"><div class="pq"><b>2.</b> Find the <b>perimeter</b> and the <b>area</b> of this rectangle. Don't forget units!</div>
     <div class="pa-turn">
       <div class="rect sm"><span class="rw">3x + 5 ft</span><span class="rh">x + 4 ft</span></div>
       <div class="pa">Perimeter:<br>${ans('P = 8x + 18 ft')}</div>
       <div class="pa">Area:<br>${ans('A = 3x<sup>2</sup> + 17x + 20 ft<sup>2</sup>')}</div>
-    </div></div>
+    </div></div>${chk(2, 'P = 8x + 18 ft · A = 3x<sup>2</sup> + 17x + 20 ft<sup>2</sup>')}
 `, 1)}
 `);
 
@@ -426,10 +440,10 @@ ${watch(`
   <div class="note"><b>Whole term pulled out?</b> Leave a <b>1</b>.<br>c<sup>3</sup> + c<sup>2</sup> + c = c(c<sup>2</sup> + c + <b>1</b>)</div>
 </div>
 ${turn(`
-  ${prob(1, '3n<sup>3</sup> − 12n<sup>2</sup>', '3n<sup>2</sup>(n − 4)', { h: 140 })}
-  ${prob(2, '12a<sup>2</sup> − 6a + 9', '3(4a<sup>2</sup> − 2a + 3)', { h: 140 })}
-  ${prob(3, '10x<sup>3</sup> + 12x<sup>2</sup> + 18x', '2x(5x<sup>2</sup> + 6x + 9)', { h: 140 })}
-  ${prob(4, '20x<sup>4</sup> + 10x<sup>2</sup>', '10x<sup>2</sup>(2x<sup>2</sup> + 1)', { h: 140 })}
+  ${prob(1, '3n<sup>3</sup> − 12n<sup>2</sup>', '3n<sup>2</sup>(n − 4)', { w: 'GCF = 3n<sup>2</sup>', h: 140 })}
+  ${prob(2, '12a<sup>2</sup> − 6a + 9', '3(4a<sup>2</sup> − 2a + 3)', { w: 'GCF = 3 (9 has no a)', h: 140 })}
+  ${prob(3, '10x<sup>3</sup> + 12x<sup>2</sup> + 18x', '2x(5x<sup>2</sup> + 6x + 9)', { w: 'GCF = 2x', h: 140 })}
+  ${prob(4, '20x<sup>4</sup> + 10x<sup>2</sup>', '10x<sup>2</sup>(2x<sup>2</sup> + 1)', { w: 'GCF = 10x<sup>2</sup>', h: 140 })}
 `, 2)}
 `);
 
@@ -455,9 +469,9 @@ ${watch(`
   </div>
 `)}
 ${turn(`
-  ${prob(1, '(x + 3)(4x − 1) = 0', 'x = −3, ' + fr(1, 4), { h: 140 })}
-  ${prob(2, 'x(x − 4)(x + 1) = 0', 'x = 0, 4, −1', { h: 140 })}
-  ${prob(3, '(x − 2)(x + 9) = 0', 'x = 2, −9', { h: 140 })}
+  ${prob(1, '(x + 3)(4x − 1) = 0', 'x = −3, ' + fr(1, 4), { w: 'x + 3 = 0 | 4x − 1 = 0', h: 140 })}
+  ${prob(2, 'x(x − 4)(x + 1) = 0', 'x = 0, 4, −1', { w: 'x = 0 | x − 4 = 0 | x + 1 = 0', h: 140 })}
+  ${prob(3, '(x − 2)(x + 9) = 0', 'x = 2, −9', { w: 'x − 2 = 0 | x + 9 = 0', h: 140 })}
 `)}
 </div>
 <h3 class="sub">Not factored yet? Factor first (GCF), then ZPP.</h3>
@@ -468,8 +482,8 @@ ${watch(`
   ${result('x = 0, &nbsp;x = −3')}
 `)}
 ${turn(`
-  ${prob(4, '3x<sup>2</sup> + 18x = 0', 'x = 0, −6', { h: 120 })}
-  ${prob(5, '5x<sup>2</sup> − 10x = 0', 'x = 0, 2', { h: 120 })}
+  ${prob(4, '3x<sup>2</sup> + 18x = 0', 'x = 0, −6', { w: '3x(x + 6) = 0', h: 120 })}
+  ${prob(5, '5x<sup>2</sup> − 10x = 0', 'x = 0, 2', { w: '5x(x − 2) = 0', h: 120 })}
 `, 2)}
 `);
 
@@ -487,13 +501,13 @@ ${watch(`
 `)}
 <div class="note"><b>3rd term negative?</b> Pull out a <b>negative</b> GCF so the ( ) match:<br>20x<sup>3</sup> − 12x<sup>2</sup> <b>− 15x + 9</b> &rarr; 4x<sup>2</sup>(5x − 3) <b>− 3</b>(5x − 3)</div>
 ${turn(`
-  ${prob(1, '20x<sup>3</sup> − 12x<sup>2</sup> − 15x + 9', '(4x<sup>2</sup> − 3)(5x − 3)', { h: 162 })}
-  ${prob(2, 'x<sup>3</sup> + x<sup>2</sup> + x + 1', '(x<sup>2</sup> + 1)(x + 1)', { h: 162 })}
-  ${prob(3, '6x<sup>3</sup> − 9x<sup>2</sup> + 4x − 6', '(3x<sup>2</sup> + 2)(2x − 3)', { h: 162 })}
-  ${prob(4, '7x<sup>3</sup> − 4x<sup>2</sup> + 7x − 4', '(x<sup>2</sup> + 1)(7x − 4)', { h: 162 })}
+  ${prob(1, '20x<sup>3</sup> − 12x<sup>2</sup> − 15x + 9', '(4x<sup>2</sup> − 3)(5x − 3)', { w: '4x<sup>2</sup>(5x − 3) − 3(5x − 3)', h: 162 })}
+  ${prob(2, 'x<sup>3</sup> + x<sup>2</sup> + x + 1', '(x<sup>2</sup> + 1)(x + 1)', { w: 'x<sup>2</sup>(x + 1) + 1(x + 1)', h: 162 })}
+  ${prob(3, '6x<sup>3</sup> − 9x<sup>2</sup> + 4x − 6', '(3x<sup>2</sup> + 2)(2x − 3)', { w: '3x<sup>2</sup>(2x − 3) + 2(2x − 3)', h: 162 })}
+  ${prob(4, '7x<sup>3</sup> − 4x<sup>2</sup> + 7x − 4', '(x<sup>2</sup> + 1)(7x − 4)', { w: 'x<sup>2</sup>(7x − 4) + 1(7x − 4)', h: 162 })}
 `, 2)}
 <div class="turn"><div class="tag">Challenge</div>
-  <div class="prob" style="min-height:100px;border:none"><div class="pq"><b>5.</b> 12x<sup>5</sup> + 4x<sup>4</sup> − 42x<sup>3</sup> − 14x<sup>2</sup> &nbsp;<span class="small">Hint: take out the GCF of all 4 terms first.</span></div><div class="pa">${ans('2x<sup>2</sup>(2x<sup>2</sup> − 7)(3x + 1)')}</div></div>
+  <div class="prob" style="min-height:100px;border:none"><div class="pq"><b>5.</b> 12x<sup>5</sup> + 4x<sup>4</sup> − 42x<sup>3</sup> − 14x<sup>2</sup> &nbsp;<span class="small">Hint: take out the GCF of all 4 terms first.</span></div><div class="pa">${ans('2x<sup>2</sup>(2x<sup>2</sup> − 7)(3x + 1)')}</div></div>${chk(5, '2x<sup>2</sup>(2x<sup>2</sup> − 7)(3x + 1)')}${checkStrip()}
 </div>
 `);
 
@@ -520,10 +534,10 @@ ${watch(`
   </div>
 `)}
 ${turn(`
-  ${prob(1, 'x(x + 9) − 8(x + 9) = 0', 'x = 8, −9', { h: 220 })}
-  ${prob(2, 'x(x − 5) + 2(x − 5) = 0', 'x = 5, −2', { h: 220 })}
-  ${prob(3, '4x<sup>2</sup> − 8x − 3x + 6 = 0', 'x = ' + fr(3, 4) + ', 2', { h: 220 })}
-  ${prob(4, 'x<sup>2</sup> + 3x + 4x + 12 = 0', 'x = −3, −4', { h: 220 })}
+  ${prob(1, 'x(x + 9) − 8(x + 9) = 0', 'x = 8, −9', { w: '(x − 8)(x + 9) = 0<br>x − 8 = 0 | x + 9 = 0', h: 220 })}
+  ${prob(2, 'x(x − 5) + 2(x − 5) = 0', 'x = 5, −2', { w: '(x + 2)(x − 5) = 0<br>x + 2 = 0 | x − 5 = 0', h: 220 })}
+  ${prob(3, '4x<sup>2</sup> − 8x − 3x + 6 = 0', 'x = ' + fr(3, 4) + ', 2', { w: '4x(x − 2) − 3(x − 2) = 0<br>(4x − 3)(x − 2) = 0', h: 220 })}
+  ${prob(4, 'x<sup>2</sup> + 3x + 4x + 12 = 0', 'x = −3, −4', { w: 'x(x + 3) + 4(x + 3) = 0<br>(x + 4)(x + 3) = 0', h: 220 })}
 `, 2)}
 `);
 
@@ -553,10 +567,10 @@ ${watch(`
   <div class="small center">Check: multiply it back. (x + 2)(x + 3) = x<sup>2</sup> + 3x + 2x + 6 = x<sup>2</sup> + 5x + 6 ✓</div>
 `)}
 ${turn(`
-  ${prob(1, 'x<sup>2</sup> + 7x + 10', '(x + 2)(x + 5)', { h: 172 })}
-  ${prob(2, 'x<sup>2</sup> − 8x + 15', '(x − 3)(x − 5)', { h: 172 })}
-  ${prob(3, 'x<sup>2</sup> + 2x − 15', '(x + 5)(x − 3)', { h: 172 })}
-  ${prob(4, 'x<sup>2</sup> − 5x − 14', '(x − 7)(x + 2)', { h: 172 })}
+  ${prob(1, 'x<sup>2</sup> + 7x + 10', '(x + 2)(x + 5)', { w: '× to 10, + to 7 → 2 and 5', h: 172 })}
+  ${prob(2, 'x<sup>2</sup> − 8x + 15', '(x − 3)(x − 5)', { w: '× to 15, + to −8 → −3 and −5', h: 172 })}
+  ${prob(3, 'x<sup>2</sup> + 2x − 15', '(x + 5)(x − 3)', { w: '× to −15, + to 2 → 5 and −3', h: 172 })}
+  ${prob(4, 'x<sup>2</sup> − 5x − 14', '(x − 7)(x + 2)', { w: '× to −14, + to −5 → −7 and 2', h: 172 })}
 `, 2)}
 `);
 
@@ -588,10 +602,10 @@ ${watch(`
   </div>
 `)}
 ${turn(`
-  ${prob(1, '2x<sup>2</sup> + 7x + 3', '(2x + 1)(x + 3)', { h: 185 })}
-  ${prob(2, '3x<sup>2</sup> − 10x + 8', '(3x − 4)(x − 2)', { h: 185 })}
-  ${prob(3, '2x<sup>2</sup> − 5x − 3', '(2x + 1)(x − 3)', { h: 185 })}
-  ${prob(4, '2x<sup>2</sup> + 6x + 4 &nbsp;<span class="small">GCF first!</span>', '2(x + 1)(x + 2)', { h: 185 })}
+  ${prob(1, '2x<sup>2</sup> + 7x + 3', '(2x + 1)(x + 3)', { w: 'ac = 6 → 6 and 1<br>2x<sup>2</sup> + 6x + x + 3<br>2x(x + 3) + 1(x + 3)', h: 185 })}
+  ${prob(2, '3x<sup>2</sup> − 10x + 8', '(3x − 4)(x − 2)', { w: 'ac = 24 → −6 and −4<br>3x<sup>2</sup> − 6x − 4x + 8<br>3x(x − 2) − 4(x − 2)', h: 185 })}
+  ${prob(3, '2x<sup>2</sup> − 5x − 3', '(2x + 1)(x − 3)', { w: 'ac = −6 → −6 and 1<br>2x<sup>2</sup> − 6x + x − 3<br>2x(x − 3) + 1(x − 3)', h: 185 })}
+  ${prob(4, '2x<sup>2</sup> + 6x + 4 &nbsp;<span class="small">GCF first!</span>', '2(x + 1)(x + 2)', { w: '2(x<sup>2</sup> + 3x + 2)<br>× to 2, + to 3 → 1 and 2', h: 185 })}
 `, 2)}
 `);
 
@@ -615,10 +629,10 @@ ${watch(`
   </div>
 `)}
 ${turn(`
-  ${prob(1, '6x<sup>2</sup> − 23x + 10 = 0', 'x = ' + fr(10, 3) + ', ' + fr(1, 2), { h: 226 })}
-  ${prob(2, 'x<sup>2</sup> + 5x + 6 = 0', 'x = −2, −3', { h: 226 })}
-  ${prob(3, 'x<sup>2</sup> − 49 = 0', 'x = 7, −7', { h: 226 })}
-  ${prob(4, '3x<sup>2</sup> + 10x − 8 = 0', 'x = ' + fr(2, 3) + ', −4', { h: 226 })}
+  ${prob(1, '6x<sup>2</sup> − 23x + 10 = 0', 'x = ' + fr(10, 3) + ', ' + fr(1, 2), { w: 'ac = 60 → −20 and −3<br>2x(3x − 10) − 1(3x − 10) = 0<br>(2x − 1)(3x − 10) = 0', h: 226 })}
+  ${prob(2, 'x<sup>2</sup> + 5x + 6 = 0', 'x = −2, −3', { w: '(x + 2)(x + 3) = 0', h: 226 })}
+  ${prob(3, 'x<sup>2</sup> − 49 = 0', 'x = 7, −7', { w: 'Conjugates: (x + 7)(x − 7) = 0', h: 226 })}
+  ${prob(4, '3x<sup>2</sup> + 10x − 8 = 0', 'x = ' + fr(2, 3) + ', −4', { w: 'ac = −24 → 12 and −2<br>3x(x + 4) − 2(x + 4) = 0<br>(3x − 2)(x + 4) = 0', h: 226 })}
 `, 2)}
 `);
 
@@ -707,6 +721,13 @@ s { text-decoration-thickness: 1.5px; text-decoration-color: #c62828; }
 .prob { border: 1px solid #ddd; border-radius: 8px; padding: 6px 9px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
 .pq { font-size: 18.4px; }
 .pa { text-align: right; }
+.work { font-family: 'Patrick Hand', cursive; color: #1565c0; font-size: 18px; line-height: 1.25; margin-top: 4px; flex: 1; }
+.student .turn:has(.chkans) { padding-bottom: 11px; }
+.student .turn:has(.chkans.long) { padding-bottom: 28px; }
+.chkans { position: absolute; bottom: -11px; right: 14px; max-width: 88%; background: #fff; border: 1.5px solid #1f3a5f; border-radius: 12px; padding: 2px 10px; font-size: 11.5px; color: #333; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 14px; }
+.chkans b:first-child { color: #1f3a5f; }
+.chkans span { white-space: nowrap; }
+.key .studentonly { display: none; }
 .idp { align-items: center; gap: 6px; }
 .idp .pq { align-self: flex-start; }
 
@@ -940,6 +961,15 @@ function html(mode) {
     const page = await browser.newPage();
     await page.goto('file://' + file, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
+    // the student copy carries a "Check your answers" strip under each Your Turn; where that pushes a page
+    // past the bottom, trim the blank work space in that page's problem boxes until it fits
+    await page.evaluate(() => {
+      for (const pg of document.querySelectorAll('.page')) {
+        const boxes = [...pg.querySelectorAll('.prob, .sfp')];
+        for (let k = 0; k < 60 && pg.scrollHeight > pg.clientHeight; k++)
+          boxes.forEach((b) => { b.style.minHeight = Math.max(0, b.getBoundingClientRect().height - 3) + 'px'; });
+      }
+    });
     await page.pdf({ path: file.replace('.html', '.pdf'), format: 'Letter', printBackground: true });
     // overflow check
     const over = await page.evaluate(() => [...document.querySelectorAll('.page')].map((p, i) => [i + 1, p.scrollHeight - p.clientHeight]).filter(([, d]) => d > 0));
