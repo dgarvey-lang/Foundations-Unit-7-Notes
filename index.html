@@ -51,6 +51,14 @@ tr.hl>td{background:var(--hlbg)}
 .ppause ol{margin:4px 0 0;padding-left:20px}
 .ppause>div{flex:1 1 260px}
 .ppause .btn{flex:none;align-self:center}
+.sectend,.qstop{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--warn);border:2px solid #f2a900;border-radius:12px;padding:14px 16px;margin:20px 0 0;font-size:17px}
+.sectend .pi,.qstop .pi{font-size:30px;line-height:1;flex:none}
+.sectend>div,.qstop>div{flex:1 1 260px}
+.sectend p,.qstop p{margin:4px 0 0}
+.sectend .btn{flex:none}
+.qstop{font-size:20px;margin:0 0 16px}
+.qstop .pi{font-size:44px}
+.qstop p{font-size:17px}
 .packet{display:flex;gap:12px;align-items:center;background:var(--warn);border:2px solid #f2a900;border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:17px}
 .packet .pi{font-size:30px;line-height:1;flex:none}
 .packet a{color:var(--navy);font-weight:600}
@@ -373,7 +381,7 @@ const DEG=['Constant','Linear','Quadratic','Cubic','Quartic','Quintic'],TRM=['Mo
 
 /* ---------- slides ---------- */
 const S=[];
-const NAV={start:'Start',vocab:'7.1 Standard form',classify:'7.1 Classifying','add-sub':'7.1 Add & subtract',multiply:'7.2 Multiplying',special:'7.2 Special products','box-area':'7.2 Boxes & area',gcf:'7.5 GCF',zpp:'7.5 ZPP',grouping:'7.6 Grouping','solve-group':'7.6 Solving','factor-a1':'7.9 Trinomials a = 1',trinomials:'7.9 Trinomials a > 1','factor-solve':'7.9 Factor & solve',summary:'Summary',finish:'Finish'};
+const NAV={start:'Start',vocab:'7.1 Standard form',classify:'7.1 Classifying','add-sub':'7.1 Add & subtract',multiply:'7.2 Multiplying',special:'7.2 Special products','box-area':'7.2 Boxes & area',quiz1:'7.4 Quiz 1',gcf:'7.5 GCF',zpp:'7.5 ZPP',grouping:'7.6 Grouping','solve-group':'7.6 Solving',quiz2:'7.8 Quiz 2','factor-a1':'7.9 Trinomials a = 1',trinomials:'7.9 Trinomials a > 1','factor-solve':'7.9 Factor & solve',summary:'Summary',finish:'Finish'};
 const add=(id,code,title,html,beats)=>S.push({id,code,title,html,beats});
 
 SID='start';
@@ -383,7 +391,8 @@ add('start','7','Start here',`
 <div class="how">
   <div><b>1. Listen &amp; write</b>Press ▶ at the bottom. Each step appears and lights up as it's explained. Write it in your packet.</div>
   <div><b>2. Try it</b>At each Your Turn, the video pauses. Work the problems in your packet, then type your answers in the boxes and press <b>Check</b>.</div>
-  <div><b>3. Show your teacher</b>Finish at the last page and copy your score.</div>
+  <div><b>3. Practice more</b>At the end of each section, the video stops. Go to your <b>practice packet</b> and practice what you learned.</div>
+  <div><b>4. Show your teacher</b>At a quiz page, ask your teacher for the quiz. Finish at the last page and copy your score.</div>
 </div>
 <div class="note"><b>How to type your answers</b><br>Exponents: use <b>^</b> &nbsp;→&nbsp; <b>x^2 - 3x + 5</b> shows as ${T('x^2 − 3x + 5')}<br>Fractions: use <b>/</b> &nbsp;→&nbsp; <b>-7/2</b> &nbsp;&nbsp; More than one answer: use commas &nbsp;→&nbsp; <b>3, -2</b></div>
 <h3 style="color:var(--navy);margin:18px 0 8px">Unit 7 cheat sheet</h3>
@@ -599,6 +608,14 @@ ${turn([{n:2,wide:true,q:'A rectangle is 3x + 5 ft long and x + 4 ft wide. Find 
 {b:13,s:"The area is 8 x squared, plus 14 x, plus 6, square meters. Area units are always squared."},
 {s:"Your turn. Try problem 2. Find the perimeter and the area of the new rectangle, and pick the right units for each."}]);
 
+SID='quiz1';
+add('quiz1','7.4','Quiz 1',`
+<div class="qstop b" data-b="1"><span class="pi" aria-hidden="true">✋</span><div><b>Stop here. Ask your teacher for Quiz 1.</b><p>The quiz isn't on this page. Your teacher will give it to you.</p></div></div>
+<p class="b" data-b="2" style="font-size:18px">When you're done with the quiz, come back and press <b>Next</b> to start lesson 7.5.</p>`,[
+{s:"You've reached lesson 7.4, Quiz 1."},
+{b:1,s:"Stop here, and ask your teacher for the quiz."},
+{b:2,s:"When you're done with the quiz, come back and press Next to start lesson 7.5."}]);
+
 SID='v75a2';
 add('gcf','7.5','Greatest common factor (GCF)',`
 ${rule('<u>Factoring</u> = un-multiplying. Pull out what <u>every</u> term shares.','','<b>Numbers:</b> the biggest number that goes into all of them. <b>Variables:</b> the <b>smallest</b> exponent.',1)}
@@ -707,6 +724,14 @@ ${turn([
 {b:10,s:"Step 3. 3 x plus 5 equals zero gives x equals negative 5 thirds. x plus 4 equals zero gives x equals negative 4."},
 {b:11,s:"The answers are negative 5 thirds, and negative 4."},
 {s:"Your turn. Try problems 1 through 4."}]);
+
+SID='quiz2';
+add('quiz2','7.8','Quiz 2',`
+<div class="qstop b" data-b="1"><span class="pi" aria-hidden="true">✋</span><div><b>Stop here. Ask your teacher for Quiz 2.</b><p>The quiz isn't on this page. Your teacher will give it to you.</p></div></div>
+<p class="b" data-b="2" style="font-size:18px">When you're done with the quiz, come back and press <b>Next</b> to start lesson 7.9.</p>`,[
+{s:"You've reached lesson 7.8, Quiz 2."},
+{b:1,s:"Stop here, and ask your teacher for the quiz."},
+{b:2,s:"When you're done with the quiz, come back and press Next to start lesson 7.9."}]);
 
 SID='v79c2';
 add('factor-a1','7.9','Factoring trinomials when a = 1',`
@@ -818,6 +843,10 @@ add('finish','✓','Finish & send your score',`
 <textarea class="copy" id="copyT" readonly aria-label="Summary text"></textarea>
 <p style="margin-top:18px"><button type="button" class="lnk" id="resetB">Start over (clear my answers)</button></p>`,[
 {s:"You made it to the end of Unit 7. Type your name, then press Copy my summary, and send it to your teacher."}]);
+
+/* ---------- end of each section: go to the practice packet ---------- */
+const SECTION={"vocab": "standard form", "classify": "classifying polynomials", "add-sub": "adding and subtracting polynomials", "multiply": "multiplying polynomials", "special": "special products", "box-area": "bigger boxes, perimeter, and area", "gcf": "the greatest common factor", "zpp": "the zero product property", "grouping": "factoring by grouping", "solve-group": "solving with grouping", "factor-a1": "factoring trinomials when a equals 1", "trinomials": "factoring trinomials when a is bigger than 1", "factor-solve": "factoring and solving"};
+const sectSay=s=>`That's the end of this section on ${SECTION[s.id]}. Now, stop the video, go to your practice packet, and practice what you have learned. When you're finished, come back and press Keep going.`;
 
 /* ---------- state ---------- */
 const KEY='u7-polynomials-notes-v1';
@@ -933,7 +962,7 @@ function targetFor(s,i){const b=s.beats[i];
   if(b.b)return [...document.querySelectorAll(`#main .b[data-b="${b.b}"]`)];
   let last=0;for(let j=0;j<i;j++)if(s.beats[j].b)last=s.beats[j].b;
   if(/notes packet/i.test(b.s)){const k=document.querySelector('#main .packet');if(k)return [k]}
-  if(/your turn|try problem|try it|now you/i.test(b.s)){const ref=last&&document.querySelector(`#main .b[data-b="${last}"]`);
+  if(/your turn|try problem|try it|now you|finish with problems|then try \d/i.test(b.s)){const ref=last&&document.querySelector(`#main .b[data-b="${last}"]`);
     const turns=[...document.querySelectorAll('#main .box.turn')];
     const t=turns.find(t=>!ref||ref.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)||turns[turns.length-1];if(t)return [t]}
   if(last)return [...document.querySelectorAll(`#main .b[data-b="${last}"]`)];
@@ -965,9 +994,9 @@ function showBeat(){const s=S[idx],b=s.beats[bi];if(!b)return;
 const rate=()=>+document.getElementById('spd').value;
 /* practice: after a Your Turn line, stop and give students time to work */
 const PRACTICE_SAY="The video is paused so you can practice. Work each problem in your notes packet first. Then type your answers into the computer and press Check to see if you're right. When you're finished, press Keep going.";
-let practiceOn=false;
-function isPractice(s,i){return /your turn|try problem|try it|now you/i.test(s.beats[i].s)&&!!document.querySelector('#main .box.turn')}
-function clearPractice(){practiceOn=false;document.querySelectorAll('#main .ppause').forEach(e=>e.remove())}
+let practiceOn=false,sectionOn=false;
+function isPractice(s,i){return /your turn|try problem|try it|now you|finish with problems|then try \d/i.test(s.beats[i].s)&&!!document.querySelector('#main .box.turn')}
+function clearPractice(){practiceOn=sectionOn=false;document.querySelectorAll('#main .ppause').forEach(e=>e.remove())}
 function practicePause(my){practiceOn=true;
   const box=hlEls.map(e=>e.closest('.box.turn')||e).find(e=>e.matches('.box.turn'))||document.querySelector('#main .box.turn');
   document.querySelectorAll('#main .ppause').forEach(e=>e.remove());
@@ -979,7 +1008,16 @@ function practicePause(my){practiceOn=true;
   setCap(PRACTICE_SAY);
   playClip(my,'audio/practice.mp3',PRACTICE_SAY,()=>{if(my!==run)return;playing=false;run++;setPlay();
     cap.textContent='⏸ Paused for practice. Work the problems in your packet, type your answers, and press Check. Then press Keep going.'})}
-function keepGoing(){clearPractice();if(bi>=S[idx].beats.length){if(idx<S.length-1){go(idx+1);play()}}else play()}
+function keepGoing(){const was=sectionOn;clearPractice();if(bi<S[idx].beats.length)return play();
+  if(SECTION[S[idx].id]&&!was){stop();return sectionPause()}
+  if(idx<S.length-1){go(idx+1);play()}}
+/* section finished: stop and send students to their practice packet */
+function sectionPause(){practiceOn=sectionOn=true;playing=true;setPlay();clearHL();reveal(maxB());bi=S[idx].beats.length;setBar();
+  const my=++run,say=sectSay(S[idx]),d=document.querySelector('#main .sectend');
+  if(d){hlEls=[d];d.classList.add('hl');if(!document.activeElement?.closest('input,textarea,select'))d.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  setCap(say);
+  playClip(my,`audio/${S[idx].id}-section.mp3`,say,()=>{if(my!==run)return;playing=false;run++;setPlay();
+    cap.textContent='⏸ Stopped. Go to your practice packet and practice what you learned. Then press Keep going.'})}
 // pause between sentences: longer after a new step appears, so students can look and write it down
 const PAUSE=1100,STEP_PAUSE=2200;
 function next(my){if(my!==run||!playing)return;if(isPractice(S[idx],bi)){bi++;setBar();return practicePause(my)}const shown=S[idx].beats[bi]?.b;bi++;
@@ -987,7 +1025,7 @@ function next(my){if(my!==run||!playing)return;if(isPractice(S[idx],bi)){bi++;se
 function speakTTS(my,text,done=()=>next(my)){if(!synth){playing=false;setPlay();cap.textContent='Sound is not available here. Use ⏭ to step through and read along.';return}
   const u=new SpeechSynthesisUtterance(text);u.rate=rate()*.95;if(voice)u.voice=voice;u.lang='en-US';
   u.onboundary=e=>{if(my===run&&e.name!=='sentence')markChar(e.charIndex)};u.onend=()=>{markWord(words.length);done()};u.onerror=()=>{if(my===run){playing=false;setPlay()}};synth.speak(u)}
-function speak(){const s=S[idx];if(bi>=s.beats.length){stop();clearHL();bi=s.beats.length;setBar();reveal(maxB());cap.textContent='Done. Try Your Turn, or press Next.';return}
+function speak(){const s=S[idx];if(bi>=s.beats.length){if(playing&&SECTION[s.id])return sectionPause();stop();clearHL();bi=s.beats.length;setBar();reveal(maxB());cap.textContent=/^quiz/.test(s.id)?'✋ Stop here and ask your teacher for the quiz.':SECTION[s.id]?'Done. Now go to your practice packet and practice what you learned.':s.id==='finish'?'Done. Copy your summary and send it to your teacher.':'Done. Press Next.';return}
   showBeat();
   const my=++run;playClip(my,`audio/${s.id}-${bi}.mp3`,s.beats[bi].s,()=>next(my))}
 function playClip(my,url,text,done){
@@ -1001,7 +1039,7 @@ function setPlay(){playB.textContent=playing?'❚❚':'▶';playB.setAttribute('
 function play(){if(bi>=S[idx].beats.length)bi=0;playing=true;setPlay();if(synth)synth.cancel();speak()}
 function stop(){playing=false;run++;cancelAnimationFrame(raf);if(audio){audio.onended=audio.onerror=audio.onplaying=null;audio.pause();audio=null}if(synth)synth.cancel();setPlay()}
 playB.onclick=()=>playing?stop():practiceOn?keepGoing():play();
-document.getElementById('nextB').onclick=()=>{const was=playing;stop();clearPractice();bi=Math.min(bi+(cap.dataset.started?1:0),S[idx].beats.length);cap.dataset.started=1;if(was){play()}else if(bi<S[idx].beats.length)showBeat();else speak()};
+document.getElementById('nextB').onclick=()=>{if(sectionOn)return keepGoing();const was=playing;stop();clearPractice();bi=Math.min(bi+(cap.dataset.started?1:0),S[idx].beats.length);cap.dataset.started=1;if(was){if(bi<S[idx].beats.length)play();else{playing=true;speak()}}else if(bi<S[idx].beats.length)showBeat();else speak()};
 document.getElementById('prevB').onclick=()=>{const was=playing;stop();clearPractice();bi=Math.max(0,bi-1);cap.dataset.started=1;if(was)play();else showBeat()};
 document.getElementById('allB').onclick=()=>{stop();clearHL();clearPractice();reveal(maxB());bi=S[idx].beats.length;setBar();cap.textContent='All steps shown. Press ▶ to hear it from the start.'};
 document.getElementById('spd').onchange=()=>{if(audio)audio.playbackRate=rate();else if(playing&&!practiceOn){stop();play()}};
@@ -1013,8 +1051,9 @@ function renderNav(){nav.innerHTML=S.map((s,i)=>{const done=s.ids.length&&s.ids.
   return `<button type="button" data-i="${i}" aria-current="${i===idx}">${NAV[s.id]}${done?'<span class="dot" aria-label="done"></span>':''}</button>`}).join('');
   const cur=nav.querySelector('[aria-current=true]');if(cur){const l=cur.offsetLeft-nav.offsetLeft;if(l<nav.scrollLeft||l+cur.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=l-16}}
 nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
-function go(i,push=true){stop();clearHL();practiceOn=false;idx=Math.max(0,Math.min(S.length-1,i));bi=0;delete cap.dataset.started;const s=S[idx];
+function go(i,push=true){stop();clearHL();practiceOn=false;sectionOn=false;idx=Math.max(0,Math.min(S.length-1,i));bi=0;delete cap.dataset.started;const s=S[idx];
   main.innerHTML=`<div class="slide"><div class="sh"><span class="code">${s.code}</span><h2>${s.title}</h2></div>${s.html}
+   ${SECTION[s.id]?`<div class="sectend"><span class="pi" aria-hidden="true">📘</span><div><b>End of this section: go to your practice packet.</b><p>Practice what you have learned, then come back and keep going.</p></div><button type="button" class="btn pri" id="kg">Keep going ▶</button></div>`:''}
    <div class="pager"><button type="button" class="btn" id="pv" ${idx?'':'disabled'}>← Back</button><button type="button" class="btn pri" id="nx" ${idx<S.length-1?'':'disabled'}>Next →</button></div></div>`;
   const seen=st.seen[s.id]||0;main.querySelectorAll('.b').forEach(e=>{if(+e.dataset.b>seen)e.classList.add('pend')});
   // restore answers
@@ -1022,7 +1061,7 @@ function go(i,push=true){stop();clearHL();practiceOn=false;idx=Math.max(0,Math.m
     pr.querySelectorAll('.chs').forEach((g,k)=>{const v=st.v[id+'@'+k];if(v!=null)g.querySelectorAll('.ch').forEach(c=>c.classList.toggle('sel',c.dataset.v===v))});
     const p=st.p[id];if(p&&p.done){pr.classList.add('ok');pr.querySelectorAll('.in').forEach(i=>i.classList.add('good'));pr.querySelectorAll('.ch.sel').forEach(c=>c.classList.add('good'));pr.querySelectorAll('.keyonly').forEach(k=>k.classList.add('on'));const fb=pr.querySelector('.fb');fb.className='fb good';fb.textContent=p.done==='shown'?'Answer shown':'✓ Correct!'}
     else if(p&&p.t>=2)pr.querySelector('.show').hidden=false});
-  document.getElementById('pv').onclick=()=>go(idx-1);document.getElementById('nx').onclick=()=>go(idx+1);
+  document.getElementById('pv').onclick=()=>go(idx-1);const kg=document.getElementById('kg');if(kg)kg.onclick=()=>{go(idx+1);play()};document.getElementById('nx').onclick=()=>go(idx+1);
   cap.textContent=s.beats.length?'Press ▶ to hear this page read to you.':'';setBar();
   if(s.id==='finish')finish();
   if(typeof wbDraw==='function'&&document.getElementById('wbP').classList.contains('open'))wbDraw();
@@ -1122,7 +1161,7 @@ ck.onclick=e=>{const b=e.target.closest('button');if(b)cpress(b.dataset.v)};
 document.getElementById('calcP').addEventListener('keydown',e=>{if(e.target.closest('button')&&(e.key==='Enter'||e.key===' '))return;
   const m={'*':'×','/':'÷','-':'−','Enter':'=','=':'=','Backspace':'bk','Escape':'clr','Delete':'clr'};const k=m[e.key]??e.key;
   if(/^[\d.()+^]$/.test(k)||['×','÷','−','=','bk','clr'].includes(k)){e.preventDefault();cpress(k)}});
-window.NARRATION=S.map(s=>({id:s.id,beats:s.beats.map(b=>b.s)}));
+window.NARRATION=S.map(s=>({id:s.id,beats:s.beats.map(b=>b.s),...(SECTION[s.id]&&{section:sectSay(s)})}));
 const start=S.findIndex(s=>'#'+s.id===location.hash);
 score();go(start<0?0:start,false);
 addEventListener('hashchange',()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);if(i>=0&&i!==idx)go(i,false)});

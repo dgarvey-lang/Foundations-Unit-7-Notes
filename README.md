@@ -7,3 +7,5 @@ A narrated, interactive version of the Unit 7 notes for students who missed clas
 - **Printable packet:** `packet/Unit7_Notes_Student.pdf`, built by `packet/build.js` (Node + Playwright). The answer key is built too but is not stored in this public repo.
 
 Lessons: 7.1 standard form, classifying, adding and subtracting · 7.2 multiplying, special products, perimeter and area · 7.5 GCF and the zero product property · 7.6 factor by grouping and solving · 7.9 factoring trinomials (a = 1, then a > 1), factor and solve · Summary.
+
+At the end of every section the video stops and sends students to their practice packet (`audio/<section>-section.mp3`). At each quiz in the unit there is a stop page telling students to ask their teacher for the quiz.
