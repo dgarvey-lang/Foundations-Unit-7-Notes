@@ -9,3 +9,5 @@ A narrated, interactive version of the Unit 7 notes for students who missed clas
 Lessons: 7.1 standard form, classifying, adding and subtracting · 7.2 multiplying, special products, perimeter and area · 7.5 GCF and the zero product property · 7.6 factor by grouping and solving · 7.9 factoring trinomials (a = 1, then a > 1), factor and solve · Summary.
 
 At the end of every numbered lesson the video stops and sends students to their practice packet (`audio/<last page of the lesson>-section.mp3`). At each quiz in the unit there is a stop page telling students to ask their teacher for the quiz.
+
+`mascot.png` is Larry the Linear Lemur. He announces each quiz and the unit test on the web page and in the packet.

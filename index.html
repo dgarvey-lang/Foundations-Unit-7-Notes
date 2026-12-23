@@ -227,6 +227,15 @@ h3.sub{color:var(--navy);margin:18px 0 0;font-size:18px}
 .exbox .step{grid-template-columns:28px minmax(0,1fr) minmax(0,1.2fr)}
 .exl{display:inline-block;background:#555;color:#fff;font-size:12px;font-weight:600;border-radius:12px;padding:2px 10px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
 .exrow{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.larry{display:flex;align-items:center;justify-content:center;gap:26px;margin:6px 0 18px}
+.larry img{width:min(44%,250px);height:auto;flex:none;animation:mhop .7s ease-out}
+.bub{min-width:0;position:relative;background:var(--card);border:3px solid #c8102e;border-radius:22px;padding:18px 26px;display:flex;flex-direction:column;font-size:20px;font-weight:600}
+.bub .bt{font-size:clamp(25px,6vw,42px);line-height:1.1;font-weight:800;color:#c8102e}
+.bub:before{content:"";position:absolute;left:-12px;top:50%;width:18px;height:18px;margin-top:-11px;background:inherit;border:solid #c8102e;border-width:0 0 3px 3px;transform:rotate(45deg)}
+@media(max-width:600px){.larry{gap:18px}.bub{padding:12px 14px;font-size:16px}}
+@keyframes mhop{0%{transform:translateY(24px) rotate(-5deg);opacity:0}60%{transform:translateY(-10px) rotate(3deg);opacity:1}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.larry img{animation:none}}
+.bub .by{font-size:.8em;font-weight:500;color:var(--soft);margin-top:6px}
 </style>
 </head>
 <body>
@@ -381,7 +390,7 @@ const DEG=['Constant','Linear','Quadratic','Cubic','Quartic','Quintic'],TRM=['Mo
 
 /* ---------- slides ---------- */
 const S=[];
-const NAV={start:'Start',vocab:'7.1 Standard form',classify:'7.1 Classifying','add-sub':'7.1 Add & subtract',multiply:'7.2 Multiplying',special:'7.2 Special products','box-area':'7.2 Boxes & area',quiz1:'7.4 Quiz 1',gcf:'7.5 GCF',zpp:'7.5 ZPP',grouping:'7.6 Grouping','solve-group':'7.6 Solving',quiz2:'7.8 Quiz 2','factor-a1':'7.9 Trinomials a = 1',trinomials:'7.9 Trinomials a > 1','factor-solve':'7.9 Factor & solve',summary:'Summary',finish:'Finish'};
+const NAV={start:'Start',vocab:'7.1 Standard form',classify:'7.1 Classifying','add-sub':'7.1 Add & subtract',multiply:'7.2 Multiplying',special:'7.2 Special products','box-area':'7.2 Boxes & area',quiz1:'7.4 Quiz 1',gcf:'7.5 GCF',zpp:'7.5 ZPP',grouping:'7.6 Grouping','solve-group':'7.6 Solving',quiz2:'7.8 Quiz 2','factor-a1':'7.9 Trinomials a = 1',trinomials:'7.9 Trinomials a > 1','factor-solve':'7.9 Factor & solve',summary:'Summary',test:'7.12 Test',finish:'Finish'};
 const add=(id,code,title,html,beats)=>S.push({id,code,title,html,beats});
 
 SID='start';
@@ -392,7 +401,7 @@ add('start','7','Start here',`
   <div><b>1. Listen &amp; write</b>Press ▶ at the bottom. Each step appears and lights up as it's explained. Write it in your packet.</div>
   <div><b>2. Try it</b>At each Your Turn, the video pauses. Work the problems in your packet, then type your answers in the boxes and press <b>Check</b>.</div>
   <div><b>3. Practice more</b>At the end of each lesson (7.1, 7.2, and so on), the video stops. Go to your <b>practice packet</b> and practice what you learned.</div>
-  <div><b>4. Show your teacher</b>At a quiz page, ask your teacher for the quiz. Finish at the last page and copy your score.</div>
+  <div><b>4. Show your teacher</b>At a quiz or test page, ask your teacher for it. Finish at the last page and copy your score.</div>
 </div>
 <div class="note"><b>How to type your answers</b><br>Exponents: use <b>^</b> &nbsp;→&nbsp; <b>x^2 - 3x + 5</b> shows as ${T('x^2 − 3x + 5')}<br>Fractions: use <b>/</b> &nbsp;→&nbsp; <b>-7/2</b> &nbsp;&nbsp; More than one answer: use commas &nbsp;→&nbsp; <b>3, -2</b></div>
 <h3 style="color:var(--navy);margin:18px 0 8px">Unit 7 cheat sheet</h3>
@@ -610,9 +619,10 @@ ${turn([{n:2,wide:true,q:'A rectangle is 3x + 5 ft long and x + 4 ft wide. Find 
 
 SID='quiz1';
 add('quiz1','7.4','Quiz 1',`
+<div class="larry"><img src="mascot.png" width="434" height="510" alt="Larry the Linear Lemur in a red PA jacket, holding up a calculator and a ruler"><div class="bub"><span class="bt">Quiz time!</span><span>Quiz 1</span><span class="by">– Larry the Linear Lemur</span></div></div>
 <div class="qstop b" data-b="1"><span class="pi" aria-hidden="true">✋</span><div><b>Stop here. Ask your teacher for Quiz 1.</b><p>The quiz isn't on this page. Your teacher will give it to you.</p></div></div>
 <p class="b" data-b="2" style="font-size:18px">When you're done with the quiz, come back and press <b>Next</b> to start lesson 7.5.</p>`,[
-{s:"You've reached lesson 7.4, Quiz 1."},
+{s:"Larry the Linear Lemur says, it's quiz time! You've reached lesson 7.4, Quiz 1."},
 {b:1,s:"Stop here, and ask your teacher for the quiz."},
 {b:2,s:"When you're done with the quiz, come back and press Next to start lesson 7.5."}]);
 
@@ -727,9 +737,10 @@ ${turn([
 
 SID='quiz2';
 add('quiz2','7.8','Quiz 2',`
+<div class="larry"><img src="mascot.png" width="434" height="510" alt="Larry the Linear Lemur in a red PA jacket, holding up a calculator and a ruler"><div class="bub"><span class="bt">Quiz time!</span><span>Quiz 2</span><span class="by">– Larry the Linear Lemur</span></div></div>
 <div class="qstop b" data-b="1"><span class="pi" aria-hidden="true">✋</span><div><b>Stop here. Ask your teacher for Quiz 2.</b><p>The quiz isn't on this page. Your teacher will give it to you.</p></div></div>
 <p class="b" data-b="2" style="font-size:18px">When you're done with the quiz, come back and press <b>Next</b> to start lesson 7.9.</p>`,[
-{s:"You've reached lesson 7.8, Quiz 2."},
+{s:"Larry the Linear Lemur says, it's quiz time! You've reached lesson 7.8, Quiz 2."},
 {b:1,s:"Stop here, and ask your teacher for the quiz."},
 {b:2,s:"When you're done with the quiz, come back and press Next to start lesson 7.9."}]);
 
@@ -831,7 +842,16 @@ add('summary','★','Unit 7 summary',`
 {b:3,s:"To multiply, multiply every term by every term. A box helps. A squared binomial means write it out twice. Conjugates make the middle terms cancel."},
 {b:4,s:"The zero product property. If factors multiply to zero, set each factor equal to zero and solve."},
 {b:5,s:"To factor, always look for a GCF first. With 4 terms, use grouping. With 3 terms, use the a c method. And check every answer by multiplying it back."},
-{s:"That's Unit 7. Press Next to finish and send your score."}]);
+{s:"That's Unit 7. Press Next to go on to the test."}]);
+
+SID='test';
+add('test','7.12','Unit 7 Test',`
+<div class="larry"><img src="mascot.png" width="434" height="510" alt="Larry the Linear Lemur in a red PA jacket, holding up a calculator and a ruler"><div class="bub"><span class="bt">Test time!</span><span>Unit 7 Test</span><span class="by">– Larry the Linear Lemur</span></div></div>
+<div class="qstop b" data-b="1"><span class="pi" aria-hidden="true">✋</span><div><b>Stop here. Ask your teacher for the Unit 7 Test.</b><p>The test isn't on this page. Your teacher will give it to you.</p></div></div>
+<p class="b" data-b="2" style="font-size:18px">When you're done with the test, come back and press <b>Next</b> to finish and send your score.</p>`,[
+{s:"Larry the Linear Lemur says, it's test time! You've reached lesson 7.12, the Unit 7 Test."},
+{b:1,s:"Stop here, and ask your teacher for the test."},
+{b:2,s:"When you're done with the test, come back and press Next to finish and send your score."}]);
 
 SID='done';
 add('finish','✓','Finish & send your score',`
@@ -1025,7 +1045,7 @@ function next(my){if(my!==run||!playing)return;if(isPractice(S[idx],bi)){bi++;se
 function speakTTS(my,text,done=()=>next(my)){if(!synth){playing=false;setPlay();cap.textContent='Sound is not available here. Use ⏭ to step through and read along.';return}
   const u=new SpeechSynthesisUtterance(text);u.rate=rate()*.95;if(voice)u.voice=voice;u.lang='en-US';
   u.onboundary=e=>{if(my===run&&e.name!=='sentence')markChar(e.charIndex)};u.onend=()=>{markWord(words.length);done()};u.onerror=()=>{if(my===run){playing=false;setPlay()}};synth.speak(u)}
-function speak(){const s=S[idx];if(bi>=s.beats.length){if(playing&&SECTION[s.id])return sectionPause();stop();clearHL();bi=s.beats.length;setBar();reveal(maxB());cap.textContent=/^quiz/.test(s.id)?'✋ Stop here and ask your teacher for the quiz.':SECTION[s.id]?'Done. Now go to your practice packet and practice what you learned.':s.id==='finish'?'Done. Copy your summary and send it to your teacher.':'Done. Press Next.';return}
+function speak(){const s=S[idx];if(bi>=s.beats.length){if(playing&&SECTION[s.id])return sectionPause();stop();clearHL();bi=s.beats.length;setBar();reveal(maxB());cap.textContent=/^(quiz|test)/.test(s.id)?`✋ Stop here and ask your teacher for the ${s.id==='test'?'test':'quiz'}.`:SECTION[s.id]?'Done. Now go to your practice packet and practice what you learned.':s.id==='finish'?'Done. Copy your summary and send it to your teacher.':'Done. Press Next.';return}
   showBeat();
   const my=++run;playClip(my,`audio/${s.id}-${bi}.mp3`,s.beats[bi].s,()=>next(my))}
 function playClip(my,url,text,done){
