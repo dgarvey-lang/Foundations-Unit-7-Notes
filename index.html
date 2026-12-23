@@ -391,7 +391,7 @@ add('start','7','Start here',`
 <div class="how">
   <div><b>1. Listen &amp; write</b>Press ▶ at the bottom. Each step appears and lights up as it's explained. Write it in your packet.</div>
   <div><b>2. Try it</b>At each Your Turn, the video pauses. Work the problems in your packet, then type your answers in the boxes and press <b>Check</b>.</div>
-  <div><b>3. Practice more</b>At the end of each section, the video stops. Go to your <b>practice packet</b> and practice what you learned.</div>
+  <div><b>3. Practice more</b>At the end of each lesson (7.1, 7.2, and so on), the video stops. Go to your <b>practice packet</b> and practice what you learned.</div>
   <div><b>4. Show your teacher</b>At a quiz page, ask your teacher for the quiz. Finish at the last page and copy your score.</div>
 </div>
 <div class="note"><b>How to type your answers</b><br>Exponents: use <b>^</b> &nbsp;→&nbsp; <b>x^2 - 3x + 5</b> shows as ${T('x^2 − 3x + 5')}<br>Fractions: use <b>/</b> &nbsp;→&nbsp; <b>-7/2</b> &nbsp;&nbsp; More than one answer: use commas &nbsp;→&nbsp; <b>3, -2</b></div>
@@ -844,9 +844,9 @@ add('finish','✓','Finish & send your score',`
 <p style="margin-top:18px"><button type="button" class="lnk" id="resetB">Start over (clear my answers)</button></p>`,[
 {s:"You made it to the end of Unit 7. Type your name, then press Copy my summary, and send it to your teacher."}]);
 
-/* ---------- end of each section: go to the practice packet ---------- */
-const SECTION={"vocab": "standard form", "classify": "classifying polynomials", "add-sub": "adding and subtracting polynomials", "multiply": "multiplying polynomials", "special": "special products", "box-area": "bigger boxes, perimeter, and area", "gcf": "the greatest common factor", "zpp": "the zero product property", "grouping": "factoring by grouping", "solve-group": "solving with grouping", "factor-a1": "factoring trinomials when a equals 1", "trinomials": "factoring trinomials when a is bigger than 1", "factor-solve": "factoring and solving"};
-const sectSay=s=>`That's the end of this section on ${SECTION[s.id]}. Now, stop the video, go to your practice packet, and practice what you have learned. When you're finished, come back and press Keep going.`;
+/* ---------- end of each lesson: go to the practice packet ---------- */
+const SECTION={"add-sub": "7.1", "box-area": "7.2", "zpp": "7.5", "solve-group": "7.6", "factor-solve": "7.9"}; // last page of each lesson
+const sectSay=s=>`That's the end of lesson ${SECTION[s.id]}. Now, stop the video, go to your practice packet, and practice what you have learned. When you're finished, come back and press Keep going.`;
 
 /* ---------- state ---------- */
 const KEY='u7-polynomials-notes-v1';
@@ -1011,7 +1011,7 @@ function practicePause(my){practiceOn=true;
 function keepGoing(){const was=sectionOn;clearPractice();if(bi<S[idx].beats.length)return play();
   if(SECTION[S[idx].id]&&!was){stop();return sectionPause()}
   if(idx<S.length-1){go(idx+1);play()}}
-/* section finished: stop and send students to their practice packet */
+/* lesson finished: stop and send students to their practice packet */
 function sectionPause(){practiceOn=sectionOn=true;playing=true;setPlay();clearHL();reveal(maxB());bi=S[idx].beats.length;setBar();
   const my=++run,say=sectSay(S[idx]),d=document.querySelector('#main .sectend');
   if(d){hlEls=[d];d.classList.add('hl');if(!document.activeElement?.closest('input,textarea,select'))d.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
@@ -1053,7 +1053,7 @@ function renderNav(){nav.innerHTML=S.map((s,i)=>{const done=s.ids.length&&s.ids.
 nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
 function go(i,push=true){stop();clearHL();practiceOn=false;sectionOn=false;idx=Math.max(0,Math.min(S.length-1,i));bi=0;delete cap.dataset.started;const s=S[idx];
   main.innerHTML=`<div class="slide"><div class="sh"><span class="code">${s.code}</span><h2>${s.title}</h2></div>${s.html}
-   ${SECTION[s.id]?`<div class="sectend"><span class="pi" aria-hidden="true">📘</span><div><b>End of this section: go to your practice packet.</b><p>Practice what you have learned, then come back and keep going.</p></div><button type="button" class="btn pri" id="kg">Keep going ▶</button></div>`:''}
+   ${SECTION[s.id]?`<div class="sectend"><span class="pi" aria-hidden="true">📘</span><div><b>End of lesson ${SECTION[s.id]}: go to your practice packet.</b><p>Practice what you have learned, then come back and keep going.</p></div><button type="button" class="btn pri" id="kg">Keep going ▶</button></div>`:''}
    <div class="pager"><button type="button" class="btn" id="pv" ${idx?'':'disabled'}>← Back</button><button type="button" class="btn pri" id="nx" ${idx<S.length-1?'':'disabled'}>Next →</button></div></div>`;
   const seen=st.seen[s.id]||0;main.querySelectorAll('.b').forEach(e=>{if(+e.dataset.b>seen)e.classList.add('pend')});
   // restore answers
